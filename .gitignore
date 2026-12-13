@@ -1,0 +1,10 @@
+.buildozer/
+.kivy/
+bin/
+build.log
+android-ndk-r28c-linux.zip
+__pycache__/
+*.pyc
+kasai_store.db
+kasai_license.json
+kasai_user_profile.json
