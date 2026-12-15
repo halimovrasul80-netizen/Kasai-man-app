@@ -5,7 +5,6 @@
 
 [app]
 android.build_tools_version = 35.0.0
-android.build_tools_version = 35.0.0
 
 # (str) Title of your application
 title = Kasai Man
