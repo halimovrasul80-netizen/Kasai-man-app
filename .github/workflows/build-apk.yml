@@ -22,7 +22,7 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip autoconf automake libtool pkg-config zlib1g-dev libncurses-dev libffi-dev libssl-dev default-jdk curl
+          sudo apt-get install -y git zip unzip autoconf automake libtool libltdl-dev pkg-config zlib1g-dev libncurses-dev libffi-dev libssl-dev default-jdk curl
           pip install --upgrade pip wheel setuptools cython buildozer
 
       - name: Prepare Android SDK build-tools
@@ -37,9 +37,26 @@ jobs:
           ln -sfn "$SDK_DIR/build-tools/35.0.0" "$SDK_DIR/build-tools/38.0.0rc1"
           ls -la "$SDK_DIR/tools/bin/sdkmanager" "$SDK_DIR/build-tools"
 
+      - name: Fix autoreconf m4 macros
+        run: |
+          sudo find / -name "lt~obsolete.m4" 2>/dev/null || true
+          sudo bash -c '
+            for dir in /usr/share/aclocal /usr/local/share/aclocal; do
+              if [ -d "$dir" ] && ! grep -rq "LT_SYS_SYMBOL_USCORE" "$dir" 2>/dev/null; then
+                cat << "M4EOF" > "$dir/lt_sys_symbol_uscore_compat.m4"
+AC_DEFUN([LT_SYS_SYMBOL_USCORE],
+[m4_require([AC_CANONICAL_HOST])
+AC_MSG_CHECKING([for _ prefix in compiled symbols])
+sys_symbol_underscore=no
+m4_pattern_allow([LT_SYS_SYMBOL_USCORE])
+AC_MSG_RESULT([$sys_symbol_underscore])
+])
+M4EOF
+              fi
+            done
+          '
+
       - name: Build Android APK
-        env:
-          M4FLAGS: "--arg=-P"
         run: |
           set -o pipefail
           buildozer android debug 2>&1 | tee /tmp/buildozer.log || { echo "=== FILTERED ERRORS ==="; grep -niE "autoreconf|m4|error:|failed" /tmp/buildozer.log | tail -n 30; exit 1; }
