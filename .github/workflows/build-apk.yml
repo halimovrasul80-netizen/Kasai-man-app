@@ -39,7 +39,7 @@ jobs:
               body = "[app]" + addon + body
           open(p, "w", encoding="utf-8").write(body + "\n")
           '
-          yes | buildozer android debug
+          buildozer android debug
 
       - name: Upload APK artifact
         if: success()
