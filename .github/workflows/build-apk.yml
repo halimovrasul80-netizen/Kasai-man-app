@@ -41,7 +41,8 @@ jobs:
         env:
           M4: "m4 --arg=-P"
         run: |
-          buildozer android debug
+          set -o pipefail
+          buildozer android debug 2>&1 | tee /tmp/buildozer.log || { echo "=== LAST 60 LINES ==="; tail -n 60 /tmp/buildozer.log; exit 1; }
 
       - name: Upload APK artifact
         if: success()
