@@ -39,10 +39,10 @@ jobs:
 
       - name: Build Android APK
         env:
-          M4: "m4 --arg=-P"
+          M4FLAGS: "--arg=-P"
         run: |
           set -o pipefail
-          buildozer android debug 2>&1 | tee /tmp/buildozer.log || { echo "=== LAST 60 LINES ==="; tail -n 60 /tmp/buildozer.log; exit 1; }
+          buildozer android debug 2>&1 | tee /tmp/buildozer.log || { echo "=== FILTERED ERRORS ==="; grep -niE "autoreconf|m4|error:|failed" /tmp/buildozer.log | tail -n 30; exit 1; }
 
       - name: Upload APK artifact
         if: success()
