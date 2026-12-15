@@ -22,7 +22,16 @@ jobs:
       - name: Install system packages
         run: |
           sudo apt-get update -y
-          sudo apt-get install -y --no-install-recommends git zip unzip autoconf automake libtool libltdl-dev pkg-config zlib1g-dev libncurses-dev libffi-dev libssl-dev openjdk-17-jdk-headless curl
+          sudo apt-get install -y --no-install-recommends git zip unzip autoconf automake libtool libltdl-dev pkg-config zlib1g-dev libncurses-dev libffi-dev libssl-dev ca-certificates curl
+
+      - name: Install Java 17
+        run: |
+          curl -sSL "https://api.adoptium.net/v3/binary/latest/17/ga/linux/x64/jdk/hotspot/normal/eclipse?project=jdk" -o /tmp/jdk17.tar.gz
+          sudo mkdir -p /opt/java17
+          sudo tar -xzf /tmp/jdk17.tar.gz -C /opt/java17 --strip-components=1
+          echo "/opt/java17/bin" >> $GITHUB_PATH
+          echo "JAVA_HOME=/opt/java17" >> $GITHUB_ENV
+          /opt/java17/bin/java -version
 
       - name: Install Python build tools
         run: |
