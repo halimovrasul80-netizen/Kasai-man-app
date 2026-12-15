@@ -28,13 +28,14 @@ jobs:
       - name: Prepare Android SDK build-tools
         run: |
           SDK_DIR="$HOME/.buildozer/android/platform/android-sdk"
-          mkdir -p "$SDK_DIR/cmdline-tools" "$SDK_DIR/build-tools"
+          mkdir -p "$SDK_DIR/cmdline-tools" "$SDK_DIR/build-tools" "$SDK_DIR/tools/bin"
           curl -sSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdtools.zip
           unzip -q /tmp/cmdtools.zip -d "$SDK_DIR/cmdline-tools"
           mv "$SDK_DIR/cmdline-tools/cmdline-tools" "$SDK_DIR/cmdline-tools/latest"
+          ln -sfn "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" "$SDK_DIR/tools/bin/sdkmanager"
           yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
           ln -sfn "$SDK_DIR/build-tools/35.0.0" "$SDK_DIR/build-tools/38.0.0rc1"
-          ls -la "$SDK_DIR/build-tools"
+          ls -la "$SDK_DIR/tools/bin/sdkmanager" "$SDK_DIR/build-tools"
 
       - name: Build Android APK
         run: |
