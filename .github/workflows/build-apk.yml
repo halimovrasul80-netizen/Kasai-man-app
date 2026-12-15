@@ -29,13 +29,17 @@ jobs:
         run: |
           python3 -c '
           p = "buildozer.spec"
-          lines = open(p, encoding="utf-8").readlines()
-          lines = [l for l in lines if not l.strip().startswith(("android.build_tools_version", "android.api =", "android.minapi ="))]
-          txt = "".join(lines)
-          txt = txt.replace("[app]\n", "[app]\nandroid.api = 35\nandroid.minapi = 21\nandroid.build_tools_version = 35.0.0\n", 1)
-          open(p, "w", encoding="utf-8").write(txt)
+          txt = open(p, encoding="utf-8").read()
+          lines = [l for l in txt.splitlines() if not l.strip().startswith(("android.build_tools_version", "android.api", "android.minapi", "android.accept_sdk_license"))]
+          body = "\n".join(lines)
+          addon = "\nandroid.api = 35\nandroid.minapi = 21\nandroid.build_tools_version = 35.0.0\nandroid.accept_sdk_license = True\n"
+          if "[app]" in body:
+              body = body.replace("[app]", "[app]" + addon, 1)
+          else:
+              body = "[app]" + addon + body
+          open(p, "w", encoding="utf-8").write(body + "\n")
           '
-          buildozer android debug
+          yes | buildozer android debug
 
       - name: Upload APK artifact
         if: success()
