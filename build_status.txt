@@ -1,0 +1,6 @@
+Project: Kasai Man (/sdcard/KasaiManBuld)
+Build dir: .buildozer_kasaiman (NDK r28c)
+Freetype: built (libfreetype.so, libfreetype.la ready)
+Patched: hostpython3/__init__.py (NoneType guard for PKG_CONFIG_PATH)
+Patched: hostpython3/config.sub line 1 -> #!/data/data/com.termux/files/usr/bin/sh
+Next step: test/continue ./configure without full rebuild

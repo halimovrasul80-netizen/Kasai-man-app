@@ -1,0 +1,1025 @@
+# Ensure build layout
+# Check configuration tokens
+# Preparing build
+# Check requirements for android
+# Search for Git (git)
+#  -> found at /data/data/com.termux/files/usr/bin/git
+# Search for Cython (cython)
+#  -> found at /data/data/com.termux/files/usr/bin/cython
+# Search for Java compiler (javac)
+#  -> found at /data/data/com.termux/files/usr/lib/jvm/java-17-openjdk/bin/javac
+# Search for Java keytool (keytool)
+#  -> found at /data/data/com.termux/files/usr/lib/jvm/java-17-openjdk/bin/keytool
+# Install platform
+# Run 'git config --get remote.origin.url' ...
+# Cwd /data/data/com.termux/files/home/.buildozer/android/platform/python-for-android
+https://github.com/kivy/python-for-android.git
+# Run 'git branch -vv' ...
+# Cwd /data/data/com.termux/files/home/.buildozer/android/platform/python-for-android
+* master 58d21141 [origin/master] Merge pull request #3321 from kivy/release-2026.05.09
+# Run '/data/data/com.termux/files/usr/bin/python3.14 -m pip install -q --user appdirs colorama>=0.3.3 jinja2 sh>=2, <3.0; sys_platform!="win32" meson ninja build toml packaging setuptools wheel~=0.43.0' ...
+# Cwd None
+# Apache ANT found at /data/data/com.termux/files/home/.buildozer/android/platform/apache-ant-1.9.4
+# Android SDK found at /data/data/com.termux/files/home/.buildozer/android/platform/android-sdk
+# Recommended android's NDK version by p4a is: 28c
+# Android NDK found at /data/data/com.termux/files/home/.buildozer/android/platform/android-ndk-r28c
+# Run '/data/data/com.termux/files/usr/bin/python3.14 -m pythonforandroid.toolchain aab -h --color=always --storage-dir=/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a --ndk-api=24 --ignore-setup-py --debug' ...
+# Cwd /data/data/com.termux/files/home/.buildozer/android/platform/python-for-android
+# Check application requirements
+# Compile platform
+# Run '/data/data/com.termux/files/usr/bin/python3.14 -m pythonforandroid.toolchain create --dist_name=kasaiman --bootstrap=sdl2 --requirements=python3,kivy,pillow --arch=arm64-v8a --arch=armeabi-v7a --copy-libs --color=always --storage-dir=/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a --ndk-api=24 --ignore-setup-py --debug' ...
+# Cwd /data/data/com.termux/files/home/.buildozer/android/platform/python-for-android
+[WARNING]: prerequisites.py is experimental and does not support all prerequisites yet.
+[WARNING]: Please report any issues to the python-for-android issue tracker.
+[WARNING]: prerequisites.py is experimental and does not support all prerequisites yet.
+[WARNING]: Please report any issues to the python-for-android issue tracker.
+[1m[INFO][0m:    Will compile for the following archs: arm64-v8a, armeabi-v7a
+[1m[INFO][0m:    Found Android API target in $ANDROIDAPI: 33
+[1m[INFO][0m:    Available Android APIs are (33)
+[1m[INFO][0m:    Requested API target 33 is available, continuing.
+[1m[INFO][0m:    Found NDK dir in $ANDROIDNDK: /data/data/com.termux/files/home/.buildozer/android/platform/android-ndk-r28c
+[1m[INFO][0m:    Found NDK version 28c
+[1m[31m[WARNING][39m[0m: Maximum recommended NDK version is 28c, but newer versions may work.
+[1m[31m[WARNING][39m[0m: Newer NDKs may not be fully supported by p4a.
+[1m[INFO][0m:    Getting NDK API version (i.e. minimum supported API) from user argument
+[1m[INFO][0m:    ccache is missing, the build will not be optimized in the future.
+[1m[90m[DEBUG][39m[0m:   All possible dists: []
+[1m[90m[DEBUG][39m[0m:   Dist matching name and arch: []
+[1m[90m[DEBUG][39m[0m:   Dist matching ndk_api and recipe: []
+[1m[INFO][0m:    No existing dists meet the given requirements!
+[1m[90m[DEBUG][39m[0m:   Remove directory and subdirectory /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/dists/kasaiman
+[1m[INFO][0m:    [1m[94mNo dist exists that meets your requirements, so one will be built.[0m
+[1m[INFO][0m:    Found a single valid recipe set: ['freetype', 'hostpython3', 'jpeg', 'libffi', 'openssl', 'png', 'sdl2_image', 'sdl2_mixer', 'sdl2_ttf', 'six', 'sqlite3', 'python3', 'sdl2', 'pillow', 'pyjnius', 'setuptools', 'android', 'kivy']
+[1m[INFO][0m:    The selected bootstrap is sdl2
+[1m[INFO][0m:    [1m[32m# Creating dist with sdl2 bootstrap[0m[39m
+[1m[INFO][0m:    [1m[94mDist will have name kasaiman and requirements (python3, kivy, pillow)[0m
+[1m[INFO][0m:    Dist contains the following requirements as recipes: ['freetype', 'hostpython3', 'jpeg', 'libffi', 'openssl', 'png', 'sdl2_image', 'sdl2_mixer', 'sdl2_ttf', 'sqlite3', 'python3', 'sdl2', 'pillow', 'pyjnius', 'setuptools', 'android', 'kivy']
+[1m[INFO][0m:    Dist will also contain modules (certifi, filetype, chardet, six, requests, urllib3, idna) installed from pip
+[1m[INFO][0m:    Dist will be build in mode debug
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/bootstrap_builds/sdl2[39m
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[90m[DEBUG][39m[0m:   Create directory /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/dists/kasaiman
+[1m[INFO][0m:    [1m[94mRecipe build order is ['freetype', 'hostpython3', 'jpeg', 'libffi', 'openssl', 'png', 'sdl2_image', 'sdl2_mixer', 'sdl2_ttf', 'sqlite3', 'python3', 'sdl2', 'pillow', 'pyjnius', 'setuptools', 'android', 'kivy'][0m
+[1m[INFO][0m:    [1m[94mThe requirements (certifi, chardet, filetype, idna, requests, six, urllib3) were not found as recipes, they will be installed with pip.[0m
+[1m[INFO][0m:    [1m[32m# Downloading recipes [0m[39m
+[1m[INFO][0m:    [1m[32mDownloading freetype[0m[39m
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/packages/freetype[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://download.savannah.gnu.org/releases/freetype/freetype-2.14.1.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	freetype-2.14.1.tar.gz
+[1m[INFO][0m:    freetype download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading hostpython3[0m[39m
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/packages/hostpython3[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/python/cpython/archive/refs/tags/v3.14.2.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	v3.14.2.tar.gz
+[1m[INFO][0m:    hostpython3 download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading jpeg[0m[39m
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/packages/jpeg[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libjpeg-turbo/libjpeg-turbo/archive/2.0.1.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	2.0.1.tar.gz
+[1m[INFO][0m:    jpeg download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading libffi[0m[39m
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/packages/libffi[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libffi/libffi/archive/v3.4.2.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	v3.4.2.tar.gz
+[1m[INFO][0m:    libffi download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading openssl[0m[39m
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/packages/openssl[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://www.openssl.org/source/openssl-3.3.1.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	openssl-3.3.1.tar.gz
+[1m[INFO][0m:    openssl download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading png[0m[39m
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/packages/png[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/glennrp/libpng/archive/v1.6.37.zip[0m
+[1m[90m[DEBUG][39m[0m:   	v1.6.37.zip
+[1m[INFO][0m:    png download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading sdl2_image[0m[39m
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/packages/sdl2_image[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libsdl-org/SDL_image/releases/download/release-2.8.2/SDL2_image-2.8.2.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	SDL2_image-2.8.2.tar.gz
+[1m[INFO][0m:    sdl2_image download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading sdl2_mixer[0m[39m
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/packages/sdl2_mixer[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libsdl-org/SDL_mixer/releases/download/release-2.6.3/SDL2_mixer-2.6.3.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	SDL2_mixer-2.6.3.tar.gz
+[1m[INFO][0m:    sdl2_mixer download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading sdl2_ttf[0m[39m
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/packages/sdl2_ttf[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libsdl-org/SDL_ttf/releases/download/release-2.22.0/SDL2_ttf-2.22.0.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	SDL2_ttf-2.22.0.tar.gz
+[1m[INFO][0m:    sdl2_ttf download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading sqlite3[0m[39m
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/packages/sqlite3[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/sqlite/sqlite/archive/refs/tags/version-3.50.4.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	version-3.50.4.tar.gz
+[1m[INFO][0m:    sqlite3 download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading python3[0m[39m
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/packages/python3[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/python/cpython/archive/refs/tags/v3.14.2.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	v3.14.2.tar.gz
+[1m[INFO][0m:    python3 download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading sdl2[0m[39m
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/packages/sdl2[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libsdl-org/SDL/releases/download/release-2.30.11/SDL2-2.30.11.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	SDL2-2.30.11.tar.gz
+[1m[INFO][0m:    sdl2 download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading Pillow[0m[39m
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/packages/Pillow[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/python-pillow/Pillow/archive/11.3.0.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	11.3.0.tar.gz
+[1m[INFO][0m:    Pillow download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading pyjnius[0m[39m
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/packages/pyjnius[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/kivy/pyjnius/archive/1.7.0.zip[0m
+[1m[90m[DEBUG][39m[0m:   	1.7.0.zip
+[1m[INFO][0m:    pyjnius download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mDownloading setuptools[0m[39m
+[1m[INFO][0m:    Skipping setuptools download as no URL is set
+[1m[INFO][0m:    [1m[32mDownloading android[0m[39m
+[1m[INFO][0m:    Skipping android download as no URL is set
+[1m[INFO][0m:    [1m[32mDownloading kivy[0m[39m
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/packages/kivy[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/kivy/kivy/archive/2.3.1.zip[0m
+[1m[90m[DEBUG][39m[0m:   	2.3.1.zip
+[1m[INFO][0m:    kivy download already cached, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32m# Building all recipes for arch arm64-v8a[0m[39m
+[1m[INFO][0m:    [1m[32m# Unpacking recipes[0m[39m
+[1m[INFO][0m:    [1m[32mUnpacking freetype for arm64-v8a[0m[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://download.savannah.gnu.org/releases/freetype/freetype-2.14.1.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	freetype-2.14.1.tar.gz
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/freetype/arm64-v8a__ndk_target_24[39m
+[1m[INFO][0m:    freetype is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking hostpython3 for arm64-v8a[0m[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/python/cpython/archive/refs/tags/v3.14.2.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	v3.14.2.tar.gz
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/hostpython3/desktop[39m
+[1m[INFO][0m:    hostpython3 is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking jpeg for arm64-v8a[0m[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libjpeg-turbo/libjpeg-turbo/archive/2.0.1.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	2.0.1.tar.gz
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/jpeg/arm64-v8a__ndk_target_24[39m
+[1m[INFO][0m:    jpeg is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking libffi for arm64-v8a[0m[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libffi/libffi/archive/v3.4.2.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	v3.4.2.tar.gz
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/libffi/arm64-v8a__ndk_target_24[39m
+[1m[INFO][0m:    libffi is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking openssl for arm64-v8a[0m[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://www.openssl.org/source/openssl-3.3.1.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	openssl-3.3.1.tar.gz
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/openssl/arm64-v8a__ndk_target_24[39m
+[1m[INFO][0m:    openssl is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking png for arm64-v8a[0m[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/glennrp/libpng/archive/v1.6.37.zip[0m
+[1m[90m[DEBUG][39m[0m:   	v1.6.37.zip
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/png/arm64-v8a__ndk_target_24[39m
+[1m[INFO][0m:    png is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking sdl2_image for arm64-v8a[0m[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libsdl-org/SDL_image/releases/download/release-2.8.2/SDL2_image-2.8.2.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	SDL2_image-2.8.2.tar.gz
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/bootstrap_builds/sdl2/jni[39m
+[1m[INFO][0m:    sdl2_image is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking sdl2_mixer for arm64-v8a[0m[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libsdl-org/SDL_mixer/releases/download/release-2.6.3/SDL2_mixer-2.6.3.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	SDL2_mixer-2.6.3.tar.gz
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/bootstrap_builds/sdl2/jni[39m
+[1m[INFO][0m:    sdl2_mixer is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking sdl2_ttf for arm64-v8a[0m[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libsdl-org/SDL_ttf/releases/download/release-2.22.0/SDL2_ttf-2.22.0.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	SDL2_ttf-2.22.0.tar.gz
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/bootstrap_builds/sdl2/jni[39m
+[1m[INFO][0m:    sdl2_ttf is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking sqlite3 for arm64-v8a[0m[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/sqlite/sqlite/archive/refs/tags/version-3.50.4.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	version-3.50.4.tar.gz
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/sqlite3/arm64-v8a__ndk_target_24[39m
+[1m[INFO][0m:    sqlite3 is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking python3 for arm64-v8a[0m[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/python/cpython/archive/refs/tags/v3.14.2.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	v3.14.2.tar.gz
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24[39m
+[1m[INFO][0m:    python3 is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking sdl2 for arm64-v8a[0m[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/libsdl-org/SDL/releases/download/release-2.30.11/SDL2-2.30.11.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	SDL2-2.30.11.tar.gz
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/bootstrap_builds/sdl2/jni[39m
+[1m[INFO][0m:    sdl2 is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking Pillow for arm64-v8a[0m[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/python-pillow/Pillow/archive/11.3.0.tar.gz[0m
+[1m[90m[DEBUG][39m[0m:   	11.3.0.tar.gz
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/Pillow/arm64-v8a__ndk_target_24[39m
+[1m[INFO][0m:    Pillow is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking pyjnius for arm64-v8a[0m[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/kivy/pyjnius/archive/1.7.0.zip[0m
+[1m[90m[DEBUG][39m[0m:   	1.7.0.zip
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/pyjnius-sdl2/arm64-v8a__ndk_target_24[39m
+[1m[INFO][0m:    pyjnius is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mUnpacking setuptools for arm64-v8a[0m[39m
+[1m[INFO][0m:    Skipping setuptools unpack as no URL is set
+[1m[90m[DEBUG][39m[0m:   Remove directory and subdirectory /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/android-sdl2/arm64-v8a__ndk_target_24/android
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running cp -a /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android/pythonforandroid/recipes/android/src /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/android-sdl2/arm64-v8a__ndk_target_24/android[0m
+[1m[INFO][0m:    [1m[32mUnpacking kivy for arm64-v8a[0m[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running basename https://github.com/kivy/kivy/archive/2.3.1.zip[0m
+[1m[90m[DEBUG][39m[0m:   	2.3.1.zip
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/kivy-sdl2/arm64-v8a__ndk_target_24[39m
+[1m[INFO][0m:    kivy is already unpacked, skipping
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32m# Prebuilding recipes[0m[39m
+[1m[INFO][0m:    python3 has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mPrebuilding freetype for arm64-v8a[0m[39m
+[1m[INFO][0m:    freetype has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mPrebuilding hostpython3 for arm64-v8a[0m[39m
+[1m[INFO][0m:    hostpython3 has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mApplying patches for hostpython3[arm64-v8a][0m[39m
+[1m[INFO][0m:    [1m[32mhostpython3 already patched, skipping[0m[39m
+[1m[INFO][0m:    [1m[32mPrebuilding jpeg for arm64-v8a[0m[39m
+[1m[INFO][0m:    jpeg has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mPrebuilding libffi for arm64-v8a[0m[39m
+[1m[INFO][0m:    libffi has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mApplying patches for libffi[arm64-v8a][0m[39m
+[1m[INFO][0m:    [1m[32mlibffi already patched, skipping[0m[39m
+[1m[INFO][0m:    [1m[32mPrebuilding openssl for arm64-v8a[0m[39m
+[1m[INFO][0m:    openssl has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mPrebuilding png for arm64-v8a[0m[39m
+[1m[INFO][0m:    png has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mPrebuilding sdl2_image for arm64-v8a[0m[39m
+[1m[INFO][0m:    sdl2_image has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mApplying patches for sdl2_image[arm64-v8a][0m[39m
+[1m[INFO][0m:    [1m[32msdl2_image already patched, skipping[0m[39m
+[1m[INFO][0m:    [1m[32mPrebuilding sdl2_mixer for arm64-v8a[0m[39m
+[1m[INFO][0m:    sdl2_mixer has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mPrebuilding sdl2_ttf for arm64-v8a[0m[39m
+[1m[INFO][0m:    sdl2_ttf has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mPrebuilding sqlite3 for arm64-v8a[0m[39m
+[1m[INFO][0m:    sqlite3 has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mPrebuilding python3 for arm64-v8a[0m[39m
+[1m[INFO][0m:    python3 has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mApplying patches for python3[arm64-v8a][0m[39m
+[1m[INFO][0m:    [1m[32mpython3 already patched, skipping[0m[39m
+[1m[INFO][0m:    [1m[32mPrebuilding sdl2 for arm64-v8a[0m[39m
+[1m[INFO][0m:    sdl2 has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mPrebuilding Pillow for arm64-v8a[0m[39m
+[1m[INFO][0m:    Pillow has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mApplying patches for Pillow[arm64-v8a][0m[39m
+[1m[INFO][0m:    [1m[32mPillow already patched, skipping[0m[39m
+[1m[INFO][0m:    [1m[32mPrebuilding pyjnius for arm64-v8a[0m[39m
+[1m[INFO][0m:    pyjnius has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mApplying patches for pyjnius[arm64-v8a][0m[39m
+[1m[INFO][0m:    [1m[32mpyjnius already patched, skipping[0m[39m
+[1m[INFO][0m:    [1m[32mPrebuilding setuptools for arm64-v8a[0m[39m
+[1m[INFO][0m:    setuptools has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mPrebuilding android for arm64-v8a[0m[39m
+[1m[INFO][0m:    android has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/android-sdl2/arm64-v8a__ndk_target_24/android[39m
+[1m[INFO][0m:    [36m<- directory context /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android[39m
+[1m[INFO][0m:    [1m[32mPrebuilding kivy for arm64-v8a[0m[39m
+[1m[INFO][0m:    kivy has no prebuild_arm64_v8a, skipping
+[1m[INFO][0m:    [1m[32mApplying patches for kivy[arm64-v8a][0m[39m
+[1m[INFO][0m:    [1m[32mkivy already patched, skipping[0m[39m
+[1m[INFO][0m:    [1m[32m# Building recipes[0m[39m
+[1m[INFO][0m:    [1m[32mBuilding freetype for arm64-v8a[0m[39m
+[1m[INFO][0m:    freetype said it is already built, skipping
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running cp /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/freetype/arm64-v8a__ndk_target_24/freetype/objs/.libs/libfreetype.so /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/libs_collections/kasaiman/arm64-v8a[0m
+[1m[INFO][0m:    [1m[32mBuilding hostpython3 for arm64-v8a[0m[39m
+[1m[INFO][0m:    hostpython3 said it is already built, skipping
+[1m[INFO][0m:    [1m[32mBuilding jpeg for arm64-v8a[0m[39m
+[1m[INFO][0m:    jpeg said it is already built, skipping
+[1m[31m[WARNING][39m[0m: install_libs called with no libraries to install!
+[1m[INFO][0m:    [1m[32mBuilding libffi for arm64-v8a[0m[39m
+[1m[INFO][0m:    [36m-> directory context /data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/libffi/arm64-v8a__ndk_target_24/libffi[39m
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running autoreconf -vif[0m
+[1m[90m[DEBUG][39m[0m:   	autoreconf: export WARNINGS=
+[1m[90m[DEBUG][39m[0m:   	autoreconf: Entering directory '.'
+[1m[90m[DEBUG][39m[0m:   	autoreconf: configure.ac: no obvious need to run autopoint
+[1m[90m[DEBUG][39m[0m:   	autoreconf: running: aclocal --force -I m4
+[1m[90m[DEBUG][39m[0m:   	autoreconf: configure.ac: tracing
+[1m[90m[DEBUG][39m[0m:   	autoreconf: running: libtoolize --copy --force
+[1m[90m[DEBUG][39m[0m:   	libtoolize: putting auxiliary files in '.'.
+[1m[90m[DEBUG][39m[0m:   	libtoolize: copying file './ltmain.sh'
+[1m[90m[DEBUG][39m[0m:   	libtoolize: putting macros in AC_CONFIG_MACRO_DIRS, 'm4'.
+[1m[90m[DEBUG][39m[0m:   	libtoolize: copying file 'm4/libtool.m4'
+[1m[90m[DEBUG][39m[0m:   	libtoolize: copying file 'm4/ltoptions.m4'
+[1m[90m[DEBUG][39m[0m:   	libtoolize: copying file 'm4/ltsugar.m4'
+[1m[90m[DEBUG][39m[0m:   	libtoolize: copying file 'm4/ltversion.m4'
+[1m[90m[DEBUG][39m[0m:   	libtoolize: copying file 'm4/lt~obsolete.m4'
+[1m[90m[DEBUG][39m[0m:   	autoreconf: configure.ac: not using Intltool
+[1m[90m[DEBUG][39m[0m:   	autoreconf: configure.ac: not using Gtkdoc
+[1m[90m[DEBUG][39m[0m:   	autoreconf: configure.ac: no need to run autopoint (confirmed)
+[1m[90m[DEBUG][39m[0m:   	autoreconf: running: aclocal --force -I m4
+[1m[90m[DEBUG][39m[0m:   	autoreconf: running: /data/data/com.termux/files/usr/bin/autoconf --force
+[1m[90m[DEBUG][39m[0m:   	configure.ac:8: warning: The macro 'AC_CANONICAL_SYSTEM' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:8: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/autoconf/general.m4:2137: AC_CANONICAL_SYSTEM is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:8: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:41: warning: The macro 'AC_PROG_LIBTOOL' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:41: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	m4/libtool.m4:100: AC_PROG_LIBTOOL is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:41: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:74: warning: The macro 'AC_TRY_COMPILE' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:74: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/autoconf/general.m4:2903: AC_TRY_COMPILE is expanded from...
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/m4sugar/m4sh.m4:689: _AS_IF_ELSE is expanded from...
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/m4sugar/m4sh.m4:696: AS_IF is expanded from...
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/autoconf/general.m4:2305: AC_CACHE_VAL is expanded from...
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/autoconf/general.m4:2326: AC_CACHE_CHECK is expanded from...
+[1m[90m[DEBUG][39m[0m:   	acinclude.m4:3: AC_FUNC_MMAP_BLACKLIST is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:74: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:91: warning: The macro 'AC_HEADER_STDC' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:91: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/autoconf/headers.m4:664: AC_HEADER_STDC is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:91: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:118: warning: The macro 'AC_TRY_COMPILE' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:118: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/autoconf/general.m4:2903: AC_TRY_COMPILE is expanded from...
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/m4sugar/m4sh.m4:689: _AS_IF_ELSE is expanded from...
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/m4sugar/m4sh.m4:696: AS_IF is expanded from...
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/autoconf/general.m4:2305: AC_CACHE_VAL is expanded from...
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/autoconf/general.m4:2326: AC_CACHE_CHECK is expanded from...
+[1m[90m[DEBUG][39m[0m:   	m4/asmcfi.m4:1: GCC_AS_CFI_PSEUDO_OP is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:118: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:122: warning: The macro 'AC_TRY_LINK' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:122: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/autoconf/general.m4:2976: AC_TRY_LINK is expanded from...
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/m4sugar/m4sh.m4:689: _AS_IF_ELSE is expanded from...
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/m4sugar/m4sh.m4:696: AS_IF is expanded from...
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/autoconf/general.m4:2305: AC_CACHE_VAL is expanded from...
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/autoconf/general.m4:2326: AC_CACHE_CHECK is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:122: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:138: warning: The macro 'AC_TRY_COMPILE' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:138: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/autoconf/general.m4:2903: AC_TRY_COMPILE is expanded from...
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/m4sugar/m4sh.m4:689: _AS_IF_ELSE is expanded from...
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/m4sugar/m4sh.m4:696: AS_IF is expanded from...
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/autoconf/general.m4:2305: AC_CACHE_VAL is expanded from...
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/autoconf/general.m4:2326: AC_CACHE_CHECK is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:138: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:185: warning: The macro 'AC_TRY_COMPILE' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:185: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/autoconf/general.m4:2903: AC_TRY_COMPILE is expanded from...
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/m4sugar/m4sh.m4:689: _AS_IF_ELSE is expanded from...
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/m4sugar/m4sh.m4:696: AS_IF is expanded from...
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/autoconf/general.m4:2305: AC_CACHE_VAL is expanded from...
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/autoconf/general.m4:2326: AC_CACHE_CHECK is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:185: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:310: warning: The macro 'AC_HELP_STRING' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:310: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/autoconf/general.m4:205: AC_HELP_STRING is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:310: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: warning: The macro 'AC_HELP_STRING' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/autoconf/general.m4:205: AC_HELP_STRING is expanded from...
+[1m[90m[DEBUG][39m[0m:   	acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: warning: The macro 'AC_PROG_LD' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	m4/libtool.m4:3587: AC_PROG_LD is expanded from...
+[1m[90m[DEBUG][39m[0m:   	acinclude.m4:251: LIBFFI_CHECK_LINKER_FEATURES is expanded from...
+[1m[90m[DEBUG][39m[0m:   	acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: warning: The macro 'AC_TRY_RUN' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/autoconf/general.m4:3053: AC_TRY_RUN is expanded from...
+[1m[90m[DEBUG][39m[0m:   	acinclude.m4:251: LIBFFI_CHECK_LINKER_FEATURES is expanded from...
+[1m[90m[DEBUG][39m[0m:   	acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: the top level
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: warning: The macro 'AC_TRY_LINK' is obsolete.
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: You should run autoupdate.
+[1m[90m[DEBUG][39m[0m:   	/home/builder/.termux-build/autoconf/src/lib/autoconf/general.m4:2976: AC_TRY_LINK is expanded from...
+[1m[90m[DEBUG][39m[0m:   	acinclude.m4:353: LIBFFI_ENABLE_SYMVERS is expanded from...
+[1m[90m[DEBUG][39m[0m:   	configure.ac:418: the top level
+[1m[90m[DEBUG][39m[0m:   	autoreconf: running: /data/data/com.termux/files/usr/bin/autoheader --force
+[1m[90m[DEBUG][39m[0m:   	autoreconf: running: automake --add-missing --copy --force-missing
+[1m[90m[DEBUG][39m[0m:   	configure.ac:31: installing './compile'
+[1m[90m[DEBUG][39m[0m:   	configure.ac:19: installing './install-sh'
+[1m[90m[DEBUG][39m[0m:   	configure.ac:19: installing './missing'
+[1m[90m[DEBUG][39m[0m:   	Makefile.am: installing './depcomp'
+[1m[90m[DEBUG][39m[0m:   	doc/Makefile.am:3: installing 'doc/mdate-sh'
+[1m[90m[DEBUG][39m[0m:   	doc/Makefile.am:3: installing 'doc/texinfo.tex'
+[1m[90m[DEBUG][39m[0m:   	autoreconf: configure.ac: not running make: --make not given
+[1m[90m[DEBUG][39m[0m:   	autoreconf: Leaving directory '.'
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running configure --host=aarch64-linux-android --prefix=/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/libffi/arm64-v8a__ndk_target_24/libffi --disable-builddir --enable-shared[0m
+[1m[90m[DEBUG][39m[0m:   	checking build system type... aarch64-unknown-linux-android
+[1m[90m[DEBUG][39m[0m:   	checking host system type... aarch64-unknown-linux-android
+[1m[90m[DEBUG][39m[0m:   	checking target system type... aarch64-unknown-linux-android
+[1m[90m[DEBUG][39m[0m:   	checking for gsed... sed
+[1m[90m[DEBUG][39m[0m:   	checking for a BSD-compatible install... /data/data/com.termux/files/usr/bin/install -c
+[1m[90m[DEBUG][39m[0m:   	checking whether sleep supports fractional seconds... yes
+[1m[90m[DEBUG][39m[0m:   	checking filesystem timestamp resolution... 0.01
+[1m[90m[DEBUG][39m[0m:   	checking whether build environment is sane... yes
+[1m[90m[DEBUG][39m[0m:   	checking for aarch64-linux-android-strip... /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-strip --strip-unneeded
+[1m[90m[DEBUG][39m[0m:   	checking for a race-free mkdir -p... /data/data/com.termux/files/usr/bin/mkdir -p
+[1m[90m[DEBUG][39m[0m:   	checking for gawk... gawk
+[1m[90m[DEBUG][39m[0m:   	checking whether make -j8 sets $(MAKE)... yes
+[1m[90m[DEBUG][39m[0m:   	checking whether make -j8 supports nested variables... yes
+[1m[90m[DEBUG][39m[0m:   	checking xargs -n works... yes
+[1m[90m[DEBUG][39m[0m:   	checking whether UID '10328' is supported by ustar format... yes
+[1m[90m[DEBUG][39m[0m:   	checking whether GID '10328' is supported by ustar format... yes
+[1m[90m[DEBUG][39m[0m:   	checking how to create a ustar tar archive... gnutar
+[1m[90m[DEBUG][39m[0m:   	checking for aarch64-linux-android-gcc... /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC
+[1m[90m[DEBUG][39m[0m:   	checking whether the C compiler works... yes
+[1m[90m[DEBUG][39m[0m:   	checking for C compiler default output file name... a.out
+[1m[90m[DEBUG][39m[0m:   	checking for suffix of executables...
+[1m[90m[DEBUG][39m[0m:   	checking whether we are cross compiling... no
+[1m[90m[DEBUG][39m[0m:   	checking for suffix of object files... o
+[1m[90m[DEBUG][39m[0m:   	checking whether the compiler supports GNU C... yes
+[1m[90m[DEBUG][39m[0m:   	checking whether /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC accepts -g... yes
+[1m[90m[DEBUG][39m[0m:   	checking for /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC option to enable C23 features... -std=gnu23
+[1m[90m[DEBUG][39m[0m:   	checking whether /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 understands -c and -o together... yes
+[1m[90m[DEBUG][39m[0m:   	checking whether make -j8 supports the include directive... yes (GNU style)
+[1m[90m[DEBUG][39m[0m:   	checking dependency style of /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23... gcc3
+[1m[90m[DEBUG][39m[0m:   	checking whether the compiler supports GNU C++... yes
+[1m[90m[DEBUG][39m[0m:   	checking whether /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang++ -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC accepts -g... yes
+[1m[90m[DEBUG][39m[0m:   	checking dependency style of /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang++ -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC... gcc3
+[1m[90m[DEBUG][39m[0m:   	checking dependency style of /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23... gcc3
+[1m[90m[DEBUG][39m[0m:   	checking how to print strings... printf
+[1m[90m[DEBUG][39m[0m:   	checking for a sed that does not truncate output... /data/data/com.termux/files/usr/bin/sed
+[1m[90m[DEBUG][39m[0m:   	checking for grep that handles long lines and -e... /data/data/com.termux/files/usr/bin/grep
+[1m[90m[DEBUG][39m[0m:   	checking for egrep... /data/data/com.termux/files/usr/bin/grep -E
+[1m[90m[DEBUG][39m[0m:   	checking for fgrep... /data/data/com.termux/files/usr/bin/grep -F
+[1m[90m[DEBUG][39m[0m:   	checking for ld used by /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23... /data/data/com.termux/files/usr/bin/ld
+[1m[90m[DEBUG][39m[0m:   	checking if the linker (/data/data/com.termux/files/usr/bin/ld) is GNU ld... yes
+[1m[90m[DEBUG][39m[0m:   	checking for BSD- or MS-compatible name lister (nm)... /data/data/com.termux/files/usr/bin/aarch64-linux-android-nm -B
+[1m[90m[DEBUG][39m[0m:   	checking the name lister (/data/data/com.termux/files/usr/bin/aarch64-linux-android-nm -B) interface... BSD nm
+[1m[90m[DEBUG][39m[0m:   	checking whether ln -s works... yes
+[1m[90m[DEBUG][39m[0m:   	checking the maximum length of command line arguments... 32768
+[1m[90m[DEBUG][39m[0m:   	checking how to convert aarch64-unknown-linux-android file names to aarch64-unknown-linux-android format... func_convert_file_noop
+[1m[90m[DEBUG][39m[0m:   	checking how to convert aarch64-unknown-linux-android file names to toolchain format... func_convert_file_noop
+[1m[90m[DEBUG][39m[0m:   	checking for /data/data/com.termux/files/usr/bin/ld option to reload object files... -r
+[1m[90m[DEBUG][39m[0m:   	checking for file... :
+[1m[90m[DEBUG][39m[0m:   	checking for aarch64-linux-android-objdump... aarch64-linux-android-objdump
+[1m[90m[DEBUG][39m[0m:   	checking how to recognize dependent libraries... pass_all
+[1m[90m[DEBUG][39m[0m:   	checking for aarch64-linux-android-dlltool... no
+[1m[90m[DEBUG][39m[0m:   	checking for dlltool... dlltool
+[1m[90m[DEBUG][39m[0m:   	checking how to associate runtime and link libraries... printf %s\n
+[1m[90m[DEBUG][39m[0m:   	checking for aarch64-linux-android-ranlib... /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-ranlib
+[1m[90m[DEBUG][39m[0m:   	checking for aarch64-linux-android-ar... /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-ar
+[1m[90m[DEBUG][39m[0m:   	checking for archiver @FILE support... @
+[1m[90m[DEBUG][39m[0m:   	checking for aarch64-linux-android-strip... (cached) /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-strip --strip-unneeded
+[1m[90m[DEBUG][39m[0m:   	checking command to parse /data/data/com.termux/files/usr/bin/aarch64-linux-android-nm -B output from /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 object... ok
+[1m[90m[DEBUG][39m[0m:   	checking for sysroot... no
+[1m[90m[DEBUG][39m[0m:   	checking for a working dd... /data/data/com.termux/files/usr/bin/dd
+[1m[90m[DEBUG][39m[0m:   	checking how to truncate binary pipes... /data/data/com.termux/files/usr/bin/dd bs=4096 count=1
+[1m[90m[DEBUG][39m[0m:   	checking for aarch64-linux-android-mt... no
+[1m[90m[DEBUG][39m[0m:   	checking for mt... no
+[1m[90m[DEBUG][39m[0m:   	checking if : is a manifest tool... no
+[1m[90m[DEBUG][39m[0m:   	checking for stdio.h... yes
+[1m[90m[DEBUG][39m[0m:   	checking for stdlib.h... yes
+[1m[90m[DEBUG][39m[0m:   	checking for string.h... yes
+[1m[90m[DEBUG][39m[0m:   	checking for inttypes.h... yes
+[1m[90m[DEBUG][39m[0m:   	checking for stdint.h... yes
+[1m[90m[DEBUG][39m[0m:   	checking for strings.h... yes
+[1m[90m[DEBUG][39m[0m:   	checking for sys/stat.h... yes
+[1m[90m[DEBUG][39m[0m:   	checking for sys/types.h... yes
+[1m[90m[DEBUG][39m[0m:   	checking for unistd.h... yes
+[1m[90m[DEBUG][39m[0m:   	checking for dlfcn.h... yes
+[1m[90m[DEBUG][39m[0m:   	checking which variant of shared library versioning to provide... (default) aix
+[1m[90m[DEBUG][39m[0m:   	checking for objdir... .libs
+[1m[90m[DEBUG][39m[0m:   	checking if /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 supports -fno-rtti -fno-exceptions... yes
+[1m[90m[DEBUG][39m[0m:   	checking for /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 option to produce PIC... -fPIC -DPIC
+[1m[90m[DEBUG][39m[0m:   	checking if /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 PIC flag -fPIC -DPIC works... yes
+[1m[90m[DEBUG][39m[0m:   	checking if /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 static flag -static works... no
+[1m[90m[DEBUG][39m[0m:   	checking if /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 supports -c -o file.o... yes
+[1m[90m[DEBUG][39m[0m:   	checking if /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 supports -c -o file.o... (cached) yes
+[1m[90m[DEBUG][39m[0m:   	checking whether the /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 linker (/data/data/com.termux/files/usr/bin/ld) supports shared libraries... yes
+[1m[90m[DEBUG][39m[0m:   	checking whether -lc should be explicitly linked in... no
+[1m[90m[DEBUG][39m[0m:   	checking dynamic linker characteristics... Android linker
+[1m[90m[DEBUG][39m[0m:   	checking how to hardcode library paths into programs... immediate
+[1m[90m[DEBUG][39m[0m:   	checking whether stripping libraries is possible... no
+[1m[90m[DEBUG][39m[0m:   	checking if libtool supports shared libraries... yes
+[1m[90m[DEBUG][39m[0m:   	checking whether to build shared libraries... yes
+[1m[90m[DEBUG][39m[0m:   	checking whether to build static libraries... yes
+[1m[90m[DEBUG][39m[0m:   	checking how to run the C++ preprocessor... /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang++ -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -E
+[1m[90m[DEBUG][39m[0m:   	checking for ld used by /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang++ -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC... /data/data/com.termux/files/usr/bin/ld
+[1m[90m[DEBUG][39m[0m:   	checking if the linker (/data/data/com.termux/files/usr/bin/ld) is GNU ld... yes
+[1m[90m[DEBUG][39m[0m:   	checking whether the /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang++ -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC linker (/data/data/com.termux/files/usr/bin/ld) supports shared libraries... yes
+[1m[90m[DEBUG][39m[0m:   	checking for /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang++ -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC option to produce PIC... -fPIC -DPIC
+[1m[90m[DEBUG][39m[0m:   	checking if /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang++ -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC PIC flag -fPIC -DPIC works... yes
+[1m[90m[DEBUG][39m[0m:   	checking if /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang++ -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC static flag -static works... no
+[1m[90m[DEBUG][39m[0m:   	checking if /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang++ -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC supports -c -o file.o... yes
+[1m[90m[DEBUG][39m[0m:   	checking if /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang++ -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC supports -c -o file.o... (cached) yes
+[1m[90m[DEBUG][39m[0m:   	checking whether the /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang++ -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC linker (/data/data/com.termux/files/usr/bin/ld) supports shared libraries... yes
+[1m[90m[DEBUG][39m[0m:   	checking dynamic linker characteristics... Android linker
+[1m[90m[DEBUG][39m[0m:   	checking how to hardcode library paths into programs... immediate
+[1m[90m[DEBUG][39m[0m:   	checking for aarch64-linux-android-readelf... /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf
+[1m[90m[DEBUG][39m[0m:   	checking size of size_t... 8
+[1m[90m[DEBUG][39m[0m:   	checking for C compiler vendor... clang
+[1m[90m[DEBUG][39m[0m:   	checking whether C compiler accepts -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC... yes
+[1m[90m[DEBUG][39m[0m:   	checking CFLAGS for maximum warnings... -Wall
+[1m[90m[DEBUG][39m[0m:   	checking whether to enable maintainer-specific portions of Makefiles... no
+[1m[90m[DEBUG][39m[0m:   	checking for sys/memfd.h... no
+[1m[90m[DEBUG][39m[0m:   	checking for memfd_create... yes
+[1m[90m[DEBUG][39m[0m:   	checking for sys/mman.h... yes
+[1m[90m[DEBUG][39m[0m:   	checking for mmap... yes
+[1m[90m[DEBUG][39m[0m:   	checking for mkostemp... yes
+[1m[90m[DEBUG][39m[0m:   	checking for mkstemp... yes
+[1m[90m[DEBUG][39m[0m:   	checking for sys/mman.h... (cached) yes
+[1m[90m[DEBUG][39m[0m:   	checking for mmap... (cached) yes
+[1m[90m[DEBUG][39m[0m:   	checking whether read-only mmap of a plain file works... yes
+[1m[90m[DEBUG][39m[0m:   	checking whether mmap from /dev/zero works... yes
+[1m[90m[DEBUG][39m[0m:   	checking for MAP_ANON(YMOUS)... yes
+[1m[90m[DEBUG][39m[0m:   	checking whether mmap with MAP_ANON(YMOUS) works... yes
+[1m[90m[DEBUG][39m[0m:   	checking for egrep... (cached) /data/data/com.termux/files/usr/bin/grep -E
+[1m[90m[DEBUG][39m[0m:   	checking for memcpy... yes
+[1m[90m[DEBUG][39m[0m:   	checking for size_t... yes
+[1m[90m[DEBUG][39m[0m:   	checking for working alloca.h... yes
+[1m[90m[DEBUG][39m[0m:   	checking for alloca... yes
+[1m[90m[DEBUG][39m[0m:   	checking size of double... 8
+[1m[90m[DEBUG][39m[0m:   	checking size of long double... 16
+[1m[90m[DEBUG][39m[0m:   	checking whether byte ordering is bigendian... no
+[1m[90m[DEBUG][39m[0m:   	checking assembler .cfi pseudo-op support... yes
+[1m[90m[DEBUG][39m[0m:   	checking whether compiler supports pointer authentication... no
+[1m[90m[DEBUG][39m[0m:   	checking for _ prefix in compiled symbols... no
+[1m[90m[DEBUG][39m[0m:   	checking whether C compiler accepts -fno-lto... yes
+[1m[90m[DEBUG][39m[0m:   	checking whether .eh_frame section should be read-only... /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 1: ��n��n��n��y��i��i��i�n�n�nR�td��i��i��i: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 1: cannot create @��n@8@#@@@�����d%d%�%�%�% �D �D��i��i��i  P�tdd#d#d#T�T�Q�td���  /lib64/ld-linux-x86-64.so.2GNU : Directory nonexistent
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 4: ,: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 5: 7: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 6: @: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 7: I: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 8: S: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 1: �A^�0HBf���AS�P�A���A{�GBf��KBX: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 2: �LBD���A����Ai: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 3: b: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 12: �@IBx��AR���A���: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 13: p�: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 14: p�: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 15: p�: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 16: p�: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 17: �ui: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 18: ri: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 19: ui: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 20: ui: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 21: ui: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 22: ui: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 23: ii�: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 24: si: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 25: ���: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 26: �: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 27: ����: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 28: ����: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 29: ii�: not found
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/llvm-readelf: 2: Syntax error: Unterminated quoted string
+[1m[90m[DEBUG][39m[0m:   	yes
+[1m[90m[DEBUG][39m[0m:   	checking for __attribute__((visibility("hidden")))... egrep: warning: egrep is obsolescent; using grep -E
+[1m[90m[DEBUG][39m[0m:   	yes
+[1m[90m[DEBUG][39m[0m:   	clang: error: unsupported option '-print-multi-os-directory'
+[1m[90m[DEBUG][39m[0m:   	clang: error: no input files
+[1m[90m[DEBUG][39m[0m:   	checking for ld used by /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23... (cached) /data/data/com.termux/files/usr/bin/ld
+[1m[90m[DEBUG][39m[0m:   	checking if the linker (/data/data/com.termux/files/usr/bin/ld) is GNU ld... (cached) yes
+[1m[90m[DEBUG][39m[0m:   	checking for shared libgcc... no
+[1m[90m[DEBUG][39m[0m:   	configure: versioning on shared library symbols is gnu
+[1m[90m[DEBUG][39m[0m:   	checking that generated files are newer than configure... done
+[1m[90m[DEBUG][39m[0m:   	configure: creating ./config.status
+[1m[90m[DEBUG][39m[0m:   	config.status: creating include/Makefile
+[1m[90m[DEBUG][39m[0m:   	config.status: creating include/ffi.h
+[1m[90m[DEBUG][39m[0m:   	config.status: creating Makefile
+[1m[90m[DEBUG][39m[0m:   	config.status: creating testsuite/Makefile
+[1m[90m[DEBUG][39m[0m:   	config.status: creating man/Makefile
+[1m[90m[DEBUG][39m[0m:   	config.status: creating doc/Makefile
+[1m[90m[DEBUG][39m[0m:   	config.status: creating libffi.pc
+[1m[90m[DEBUG][39m[0m:   	config.status: creating fficonfig.h
+[1m[90m[DEBUG][39m[0m:   	config.status: executing buildir commands
+[1m[90m[DEBUG][39m[0m:   	config.status: skipping top_srcdir/Makefile - not created
+[1m[90m[DEBUG][39m[0m:   	config.status: executing depfiles commands
+[1m[90m[DEBUG][39m[0m:   	config.status: executing libtool commands
+[1m[90m[DEBUG][39m[0m:   	config.status: executing include commands
+[1m[90m[DEBUG][39m[0m:   	config.status: executing src commands
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running make -j 8 libffi.la[0m
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -DAARCH64 -DGENERATE_LIBFFI_MAP \
+[1m[90m[DEBUG][39m[0m:   	 -E -x assembler-with-cpp -o libffi.map ./libffi.map.in
+[1m[90m[DEBUG][39m[0m:   	depbase=`echo src/prep_cif.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+[1m[90m[DEBUG][39m[0m:   	/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/prep_cif.lo -MD -MP -MF $depbase.Tpo -c -o src/prep_cif.lo src/prep_cif.c &&\
+[1m[90m[DEBUG][39m[0m:   	mv -f $depbase.Tpo $depbase.Plo
+[1m[90m[DEBUG][39m[0m:   	depbase=`echo src/types.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+[1m[90m[DEBUG][39m[0m:   	/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/types.lo -MD -MP -MF $depbase.Tpo -c -o src/types.lo src/types.c &&\
+[1m[90m[DEBUG][39m[0m:   	mv -f $depbase.Tpo $depbase.Plo
+[1m[90m[DEBUG][39m[0m:   	depbase=`echo src/raw_api.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+[1m[90m[DEBUG][39m[0m:   	/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/raw_api.lo -MD -MP -MF $depbase.Tpo -c -o src/raw_api.lo src/raw_api.c &&\
+[1m[90m[DEBUG][39m[0m:   	mv -f $depbase.Tpo $depbase.Plo
+[1m[90m[DEBUG][39m[0m:   	depbase=`echo src/java_raw_api.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+[1m[90m[DEBUG][39m[0m:   	/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/java_raw_api.lo -MD -MP -MF $depbase.Tpo -c -o src/java_raw_api.lo src/java_raw_api.c &&\
+[1m[90m[DEBUG][39m[0m:   	mv -f $depbase.Tpo $depbase.Plo
+[1m[90m[DEBUG][39m[0m:   	depbase=`echo src/closures.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+[1m[90m[DEBUG][39m[0m:   	/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/closures.lo -MD -MP -MF $depbase.Tpo -c -o src/closures.lo src/closures.c &&\
+[1m[90m[DEBUG][39m[0m:   	mv -f $depbase.Tpo $depbase.Plo
+[1m[90m[DEBUG][39m[0m:   	depbase=`echo src/tramp.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+[1m[90m[DEBUG][39m[0m:   	/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/tramp.lo -MD -MP -MF $depbase.Tpo -c -o src/tramp.lo src/tramp.c &&\
+[1m[90m[DEBUG][39m[0m:   	mv -f $depbase.Tpo $depbase.Plo
+[1m[90m[DEBUG][39m[0m:   	depbase=`echo src/aarch64/ffi.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+[1m[90m[DEBUG][39m[0m:   	/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/aarch64/ffi.lo -MD -MP -MF $depbase.Tpo -c -o src/aarch64/ffi.lo src/aarch64/ffi.c &&\
+[1m[90m[DEBUG][39m[0m:   	mv -f $depbase.Tpo $depbase.Plo
+[1m[90m[DEBUG][39m[0m:   	libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/aarch64/ffi.lo -MD -MP -MF src/aarch64/.deps/ffi.Tpo -c src/aarch64/ffi.c  -fPIC -DPIC -o src/aarch64/.libs/ffi.o
+[1m[90m[DEBUG][39m[0m:   	libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/types.lo -MD -MP -MF src/.deps/types.Tpo -c src/types.c  -fPIC -DPIC -o src/.libs/types.o
+[1m[90m[DEBUG][39m[0m:   	libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/raw_api.lo -MD -MP -MF src/.deps/raw_api.Tpo -c src/raw_api.c  -fPIC -DPIC -o src/.libs/raw_api.o
+[1m[90m[DEBUG][39m[0m:   	libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/java_raw_api.lo -MD -MP -MF src/.deps/java_raw_api.Tpo -c src/java_raw_api.c  -fPIC -DPIC -o src/.libs/java_raw_api.o
+[1m[90m[DEBUG][39m[0m:   	libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/tramp.lo -MD -MP -MF src/.deps/tramp.Tpo -c src/tramp.c  -fPIC -DPIC -o src/.libs/tramp.o
+[1m[90m[DEBUG][39m[0m:   	libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/prep_cif.lo -MD -MP -MF src/.deps/prep_cif.Tpo -c src/prep_cif.c  -fPIC -DPIC -o src/.libs/prep_cif.o
+[1m[90m[DEBUG][39m[0m:   	libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/closures.lo -MD -MP -MF src/.deps/closures.Tpo -c src/closures.c  -fPIC -DPIC -o src/.libs/closures.o
+[1m[90m[DEBUG][39m[0m:   	depbase=`echo src/aarch64/sysv.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+[1m[90m[DEBUG][39m[0m:   	/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -I. -I./include -Iinclude -I./src -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -MT src/aarch64/sysv.lo -MD -MP -MF $depbase.Tpo -c -o src/aarch64/sysv.lo src/aarch64/sysv.S &&\
+[1m[90m[DEBUG][39m[0m:   	mv -f $depbase.Tpo $depbase.Plo
+[1m[90m[DEBUG][39m[0m:   	src/java_raw_api.c:328:46: warning: 'ffi_java_raw_size' is deprecated
+[1m[90m[DEBUG][39m[0m:   	      [-Wdeprecated-declarations]
+[1m[90m[DEBUG][39m[0m:   	  328 |   ffi_java_raw *raw = (ffi_java_raw*)alloca (ffi_java_raw_size (cif));
+[1m[90m[DEBUG][39m[0m:   	      |                                              ^
+[1m[90m[DEBUG][39m[0m:   	./include/ffi.h:301:56: note: 'ffi_java_raw_size' has been explicitly marked
+[1m[90m[DEBUG][39m[0m:   	      deprecated here
+[1m[90m[DEBUG][39m[0m:   	  301 | size_t ffi_java_raw_size (ffi_cif *cif) __attribute__((deprecated));
+[1m[90m[DEBUG][39m[0m:   	      |                                                        ^
+[1m[90m[DEBUG][39m[0m:   	src/java_raw_api.c:331:3: warning: 'ffi_java_ptrarray_to_raw' is deprecated
+[1m[90m[DEBUG][39m[0m:   	      [-Wdeprecated-declarations]
+[1m[90m[DEBUG][39m[0m:   	  331 |   ffi_java_ptrarray_to_raw (cif, avalue, raw);
+[1m[90m[DEBUG][39m[0m:   	      |   ^
+[1m[90m[DEBUG][39m[0m:   	./include/ffi.h:297:93: note: 'ffi_java_ptrarray_to_raw' has been explicitly
+[1m[90m[DEBUG][39m[0m:   	      marked deprecated here
+[1m[90m[DEBUG][39m[0m:   	  297 |   ...(ffi_cif *cif, void **args, ffi_java_raw *raw) __attribute__((deprecated));
+[1m[90m[DEBUG][39m[0m:   	      |                                                                    ^
+[1m[90m[DEBUG][39m[0m:   	2 warnings generated.
+[1m[90m[DEBUG][39m[0m:   	libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/types.lo -MD -MP -MF src/.deps/types.Tpo -c src/types.c -o src/types.o >/dev/null 2>&1
+[1m[90m[DEBUG][39m[0m:   	libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/java_raw_api.lo -MD -MP -MF src/.deps/java_raw_api.Tpo -c src/java_raw_api.c -o src/java_raw_api.o >/dev/null 2>&1
+[1m[90m[DEBUG][39m[0m:   	libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/prep_cif.lo -MD -MP -MF src/.deps/prep_cif.Tpo -c src/prep_cif.c -o src/prep_cif.o >/dev/null 2>&1
+[1m[90m[DEBUG][39m[0m:   	libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/raw_api.lo -MD -MP -MF src/.deps/raw_api.Tpo -c src/raw_api.c -o src/raw_api.o >/dev/null 2>&1
+[1m[90m[DEBUG][39m[0m:   	libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -I. -I./include -Iinclude -I./src -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -MT src/aarch64/sysv.lo -MD -MP -MF src/aarch64/.deps/sysv.Tpo -c src/aarch64/sysv.S  -fPIC -DPIC -o src/aarch64/.libs/sysv.o
+[1m[90m[DEBUG][39m[0m:   	In file included from src/closures.c:544:
+[1m[90m[DEBUG][39m[0m:   	src/dlmalloc.c:3385:7: warning: variable 'nfences' set but not used
+[1m[90m[DEBUG][39m[0m:   	      [-Wunused-but-set-variable]
+[1m[90m[DEBUG][39m[0m:   	 3385 |   int nfences = 0;
+[1m[90m[DEBUG][39m[0m:   	      |       ^
+[1m[90m[DEBUG][39m[0m:   	libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/aarch64/ffi.lo -MD -MP -MF src/aarch64/.deps/ffi.Tpo -c src/aarch64/ffi.c -o src/aarch64/ffi.o >/dev/null 2>&1
+[1m[90m[DEBUG][39m[0m:   	./libtool[4576]: can't create temporary file /data/local/sh19ytas.tmp: Permission denied
+[1m[90m[DEBUG][39m[0m:   	libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/tramp.lo -MD -MP -MF src/.deps/tramp.Tpo -c src/tramp.c -o src/tramp.o >/dev/null 2>&1
+[1m[90m[DEBUG][39m[0m:   	./libtool[4576]: can't create temporary file /data/local/sh9059jr.tmp: Permission denied
+[1m[90m[DEBUG][39m[0m:   	./libtool[4576]: can't create temporary file /data/local/sh6tw77r.tmp: Permission denied
+[1m[90m[DEBUG][39m[0m:   	./libtool[4576]: can't create temporary file /data/local/shjyipn5.tmp: Permission denied
+[1m[90m[DEBUG][39m[0m:   	src/closures.c:567:8: error: use of undeclared identifier 'memfd_create'; did
+[1m[90m[DEBUG][39m[0m:   	      you mean 'timer_create'?
+[1m[90m[DEBUG][39m[0m:   	  567 |   fd = memfd_create (name, MFD_CLOEXEC);
+[1m[90m[DEBUG][39m[0m:   	      |        ^~~~~~~~~~~~
+[1m[90m[DEBUG][39m[0m:   	      |        timer_create
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include/time.h:407:5: note:
+[1m[90m[DEBUG][39m[0m:   	      'timer_create' declared here
+[1m[90m[DEBUG][39m[0m:   	  407 | int timer_create(clockid_t __clock, struct sigevent* _Nullable __event, ...
+[1m[90m[DEBUG][39m[0m:   	      |     ^
+[1m[90m[DEBUG][39m[0m:   	src/closures.c:567:39: error: too few arguments to function call, expected 3,
+[1m[90m[DEBUG][39m[0m:   	      have 2
+[1m[90m[DEBUG][39m[0m:   	  567 |   fd = memfd_create (name, MFD_CLOEXEC);
+[1m[90m[DEBUG][39m[0m:   	      |        ~~~~~~~~~~~~                   ^
+[1m[90m[DEBUG][39m[0m:   	/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include/time.h:407:5: note:
+[1m[90m[DEBUG][39m[0m:   	      'timer_create' declared here
+[1m[90m[DEBUG][39m[0m:   	  407 | int timer_create(clockid_t __clock, struct sigevent* _Nullable __event, timer_t _Nonnull * _Nonnull __timer_ptr);
+[1m[90m[DEBUG][39m[0m:   	      |     ^            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[1m[90m[DEBUG][39m[0m:   	1 warning and 2 errors generated.
+[1m[90m[DEBUG][39m[0m:   	make: *** [Makefile:1320: src/closures.lo] Error 1
+[1m[90m[DEBUG][39m[0m:   	make: *** Waiting for unfinished jobs....
+[1m[90m[DEBUG][39m[0m:   	./libtool[4576]: can't create temporary file /data/local/shcjbxuk.tmp: Permission denied
+[1m[90m[DEBUG][39m[0m:   	./libtool[4576]: can't create temporary file /data/local/shmfxryn.tmp: Permission denied
+[1m[90m[DEBUG][39m[0m:   	libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -I. -I./include -Iinclude -I./src -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -MT src/aarch64/sysv.lo -MD -MP -MF src/aarch64/.deps/sysv.Tpo -c src/aarch64/sysv.S -o src/aarch64/sysv.o >/dev/null 2>&1
+[1m[90m[DEBUG][39m[0m:   	./libtool[4576]: can't create temporary file /data/local/shae4gxg.tmp: Permission denied
+Exception in thread background thread for pid 27108:
+Traceback (most recent call last):
+  File "/data/data/com.termux/files/usr/lib/python3.14/threading.py", line 1083, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/data/data/com.termux/files/usr/lib/python3.14/threading.py", line 1025, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/data/com.termux/files/usr/lib/python3.14/site-packages/sh/__init__.py", line 1709, in wrap
+    fn(*rgs, **kwargs)
+    ~~^^^^^^^^^^^^^^^^
+  File "/data/data/com.termux/files/usr/lib/python3.14/site-packages/sh/__init__.py", line 2720, in background_thread
+    handle_exit_code(exit_code)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/data/data/com.termux/files/usr/lib/python3.14/site-packages/sh/__init__.py", line 2411, in fn
+    return self.command.handle_command_exit_code(exit_code)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/data/data/com.termux/files/usr/lib/python3.14/site-packages/sh/__init__.py", line 820, in handle_command_exit_code
+    raise exc
+sh.ErrorReturnCode_2: 
+
+  RAN: /data/data/com.termux/files/usr/bin/make -j 8 libffi.la
+
+  STDOUT:
+/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -DAARCH64 -DGENERATE_LIBFFI_MAP \
+ -E -x assembler-with-cpp -o libffi.map ./libffi.map.in
+depbase=`echo src/prep_cif.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/prep_cif.lo -MD -MP -MF $depbase.Tpo -c -o src/prep_cif.lo src/prep_cif.c &&\
+mv -f $depbase.Tpo $depbase.Plo
+depbase=`echo src/types.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/types.lo -MD -MP -MF $depbase.Tpo -c -o src/types.lo src/types.c &&\
+mv -f $depbase.Tpo $depbase.Plo
+depbase=`echo src/raw_api.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/raw_api.lo -MD -MP -MF $depbase.Tpo -c -o src/raw_api.lo src/raw_api.c &&\
+mv -f $depbase.Tpo $depbase.Plo
+depbase=`echo src/java_raw_api.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/java_raw_api.lo -MD -MP -MF $depbase.Tpo -c -o src/java_raw_api.lo src/java_raw_api.c &&\
+mv -f $depbase.Tpo $depbase.Plo
+depbase=`echo src/closures.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/closures.lo -MD -MP -MF $depbase.Tpo -c -o src/closures.lo src/closures.c &&\
+mv -f $depbase.Tpo $depbase.Plo
+depbase=`echo src/tramp.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/tramp.lo -MD -MP -MF $depbase.Tpo -c -o src/tramp.lo src/tramp.c &&\
+mv -f $depbase.Tpo $depbase.Plo
+depbase=`echo src/aarch64/ffi.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/aarch64/ffi.lo -MD -MP -MF $depbase.Tpo -c -o src/aarch64/ffi.lo src/aarch64/ffi.c &&\
+mv -f $depbase.Tpo $depbase.Plo
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/aarch64/ffi.lo -MD -MP -MF src/aarch64/.deps/ffi.Tpo -c src/aarch64/ffi.c  -fPIC -DPIC -o src/aarch64/.libs/ffi.o
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/types.lo -MD -MP -MF src/.deps/types.Tpo -c src/types.c  -fPIC -DPIC -o src/.libs/types.o
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/raw_api.lo -MD -MP -MF src/.deps/raw_api.Tpo -c src/raw_api.c  -fPIC -DPIC -o src/.libs/raw_api.o
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/java_raw_api.lo -MD -MP -MF src/.deps/java_raw_api.Tpo -c src/java_raw_api.c  -fPIC -DPIC -o src/.libs/java_raw_api.o
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/tramp.lo -MD -MP -MF src/.deps/tramp.Tpo -c src/tramp.c  -fPIC -DPIC -o src/.libs/tramp.o
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/prep_cif.lo -MD -MP -MF src/.deps/prep_cif.Tpo -c src/prep_cif.c  -fPIC -DPIC -o src/.libs/prep_cif.o
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/closures.lo -MD -MP -MF src/.deps/closures.Tpo -c src/closures.c  -fPIC -DPIC -o src/.libs/closures.o
+depbase=`echo src/aarch64/sysv.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -I. -I./include -Iinclude -I./src -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -MT src/aarch64/sysv.lo -MD -MP -MF $depbase.Tpo -c -o src/aarch64/sysv.lo src/aarch64/sysv.S &&\
+mv -f $depbase.Tpo $depbase.Plo
+src/java_raw_api.c:328:46: warning: 'ffi_java_raw_size' is deprecated
+      [-Wdeprecated-declarations]
+  328 |   ffi_java_raw *raw = (ffi_java_raw*)alloca (ffi_java_raw_size (cif));
+      |                                              ^
+./include/ffi.h:301:56: note: 'ffi_java_raw_size' has been explicitly marked
+      deprecated here
+  301 | size_t ffi_java_raw_size (ffi_cif *cif) __attribute__((deprecated));
+      |                                                        ^
+src/java_raw_api.c:331:3: warning: 'ffi_java_ptrarray_to_raw' is deprecated
+      [-Wdeprecated-declarations]
+  331 |   ffi_java_ptrarray_to_raw (cif, avalue, raw);
+      |   ^
+./include/ffi.h:297:93: note: 'ffi_java_ptrarray_to_raw' has been explicitly
+      marked deprecated here
+  297 |   ...(ffi_cif *cif, void **args, ffi_java_raw *raw) __attribute__((deprecated));
+      |                                                                    ^
+2 warnings generated.
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/types.lo -MD -MP -MF src/.deps/types.Tpo -c src/types.c -o src/types.o >/dev/null 2>&1
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/java_raw_api.lo -MD -MP -MF src/.deps/java_raw_api.Tpo -c src/java_raw_api.c -o src/java_raw_api.o >/dev/null 2>&1
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/prep_cif.lo -MD -MP -MF src/.deps/prep_cif.Tpo -c src/prep_cif.c -o src/prep_cif.o >/dev/null 2>&1
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/raw_api.lo -MD -MP -MF src/.deps/raw_api.Tpo -c src/raw_api.c -o src/raw_api.o >/dev/null 2>&1
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -I. -I./include -Iinclude -I./src -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -MT src/aarch64/sysv.lo -MD -MP -MF src/aarch64/.deps/sysv.Tpo -c src/aarch64/sysv.S  -fPIC -DPIC -o src/aarch64/.libs/sysv.o
+In file included from src/closures.c:544:
+src/dlmalloc.c:3385:7: warning: variable 'nfences' set but not used
+      [-Wunused-but-set-variable]
+ 3385 |   int nfences = 0;
+      |       ^
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/aarch64/ffi.lo -MD -MP -MF src/aarch64/.deps/ffi.Tpo -c src/aarch64/ffi.c -o src/aarch64/ffi.o >/dev/null 2>&1
+./libtool[4576]: can't create temporary file /data/local/sh19ytas.tmp: Permission denied
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/tramp.lo -MD -MP -MF src/.deps/tramp.Tpo -c src/tramp.c -o src/tramp.o >/dev/null 2>&1
+./libtool[4576]: can't create temporary file /data/local/sh9059jr.tmp: Permission denied
+./libtool[4576]: can't create temporary file /data/local/sh6tw77r.tmp: Permission denied
+./libtool[4576]: can't create temporary file /data/local/shjyipn5.tmp: Permission denied
+src/closures.c:567:8: error: use of undeclared identifier 'memfd_create'; did
+      you mean 'timer_create'?
+  567 |   fd = memfd_create (name, MFD_CLOEXEC);
+      |        ^~~~~~~~~~~~
+      |        timer_create
+/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include/time.h:407:5: note: 
+      'timer_create' declared here
+  407 | int timer_create(clockid_t __clock, struct sigevent* _Nullable __event, ...
+      |     ^
+src/closures.c:567:39: error: too few arguments to function call, expected 3,
+      have 2
+  567 |   fd = memfd_create (name, MFD_CLOEXEC);
+      |        ~~~~~~~~~~~~                   ^
+/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include/time.h:407:5: note: 
+      'timer_create' declared here
+  407 | int timer_create(clockid_t __clock, struct sigevent* _Nullable __event, timer_t _Nonnull * _Nonnull __timer_ptr);
+      |     ^            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning and 2 errors generated.
+make: *** [Makefile:1320: src/closures.lo] Error 1
+make: *** Waiting for unfinished jobs....
+./libtool[4576]: can't create temporary file /data/local/shcjbxuk.tmp: Permission denied
+./libtool[4576]: can't create temporary file /data/local/shmfxryn.tmp: Permission denied
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -I. -I./include -Iinclude -I./src -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -MT src/aarch64/sysv.lo -MD -MP -MF src/aarch64/.deps/sysv.Tpo -c src/aarch64/sysv.S -o src/aarch64/sysv.o >/dev/null 2>&1
+./libtool[4576]: can't create temporary file /data/local/shae4gxg.tmp: Permission denied
+
+
+  STDERR:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android/pythonforandroid/toolchain.py", line 1290, in <module>
+    main()
+    ~~~~^^
+  File "/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android/pythonforandroid/entrypoints.py", line 18, in main
+    ToolchainCL()
+    ~~~~~~~~~~~^^
+  File "/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android/pythonforandroid/toolchain.py", line 721, in __init__
+    getattr(self, command)(args)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android/pythonforandroid/toolchain.py", line 104, in wrapper_func
+    build_dist_from_args(ctx, dist, args)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android/pythonforandroid/toolchain.py", line 163, in build_dist_from_args
+    build_recipes(build_order, python_modules, ctx,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  getattr(args, "private", None),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+                  ),
+                  ^^
+                 )
+                 ^
+  File "/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android/pythonforandroid/build.py", line 530, in build_recipes
+    recipe.build_arch(arch)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android/pythonforandroid/recipes/libffi/__init__.py", line 35, in build_arch
+    shprint(sh.make, '-j', str(cpu_count()), 'libffi.la', _env=env)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/python-for-android/pythonforandroid/logger.py", line 174, in shprint
+    for line in output:
+                ^^^^^^
+  File "/data/data/com.termux/files/usr/lib/python3.14/site-packages/sh/__init__.py", line 876, in __next__
+    self.wait()
+    ~~~~~~~~~^^
+  File "/data/data/com.termux/files/usr/lib/python3.14/site-packages/sh/__init__.py", line 793, in wait
+    self.handle_command_exit_code(exit_code)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/data/data/com.termux/files/usr/lib/python3.14/site-packages/sh/__init__.py", line 820, in handle_command_exit_code
+    raise exc
+sh.ErrorReturnCode_2: 
+
+  RAN: /data/data/com.termux/files/usr/bin/make -j 8 libffi.la
+
+  STDOUT:
+/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -DAARCH64 -DGENERATE_LIBFFI_MAP \
+ -E -x assembler-with-cpp -o libffi.map ./libffi.map.in
+depbase=`echo src/prep_cif.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/prep_cif.lo -MD -MP -MF $depbase.Tpo -c -o src/prep_cif.lo src/prep_cif.c &&\
+mv -f $depbase.Tpo $depbase.Plo
+depbase=`echo src/types.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/types.lo -MD -MP -MF $depbase.Tpo -c -o src/types.lo src/types.c &&\
+mv -f $depbase.Tpo $depbase.Plo
+depbase=`echo src/raw_api.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/raw_api.lo -MD -MP -MF $depbase.Tpo -c -o src/raw_api.lo src/raw_api.c &&\
+mv -f $depbase.Tpo $depbase.Plo
+depbase=`echo src/java_raw_api.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/java_raw_api.lo -MD -MP -MF $depbase.Tpo -c -o src/java_raw_api.lo src/java_raw_api.c &&\
+mv -f $depbase.Tpo $depbase.Plo
+depbase=`echo src/closures.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/closures.lo -MD -MP -MF $depbase.Tpo -c -o src/closures.lo src/closures.c &&\
+mv -f $depbase.Tpo $depbase.Plo
+depbase=`echo src/tramp.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/tramp.lo -MD -MP -MF $depbase.Tpo -c -o src/tramp.lo src/tramp.c &&\
+mv -f $depbase.Tpo $depbase.Plo
+depbase=`echo src/aarch64/ffi.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14  -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/aarch64/ffi.lo -MD -MP -MF $depbase.Tpo -c -o src/aarch64/ffi.lo src/aarch64/ffi.c &&\
+mv -f $depbase.Tpo $depbase.Plo
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/aarch64/ffi.lo -MD -MP -MF src/aarch64/.deps/ffi.Tpo -c src/aarch64/ffi.c  -fPIC -DPIC -o src/aarch64/.libs/ffi.o
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/types.lo -MD -MP -MF src/.deps/types.Tpo -c src/types.c  -fPIC -DPIC -o src/.libs/types.o
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/raw_api.lo -MD -MP -MF src/.deps/raw_api.Tpo -c src/raw_api.c  -fPIC -DPIC -o src/.libs/raw_api.o
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/java_raw_api.lo -MD -MP -MF src/.deps/java_raw_api.Tpo -c src/java_raw_api.c  -fPIC -DPIC -o src/.libs/java_raw_api.o
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/tramp.lo -MD -MP -MF src/.deps/tramp.Tpo -c src/tramp.c  -fPIC -DPIC -o src/.libs/tramp.o
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/prep_cif.lo -MD -MP -MF src/.deps/prep_cif.Tpo -c src/prep_cif.c  -fPIC -DPIC -o src/.libs/prep_cif.o
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/closures.lo -MD -MP -MF src/.deps/closures.Tpo -c src/closures.c  -fPIC -DPIC -o src/.libs/closures.o
+depbase=`echo src/aarch64/sysv.lo | sed 's|[^/]*$|.deps/&|;s|\.lo$||'`;\
+/bin/sh ./libtool  --tag=CC   --mode=compile /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I.  -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -I. -I./include -Iinclude -I./src -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -MT src/aarch64/sysv.lo -MD -MP -MF $depbase.Tpo -c -o src/aarch64/sysv.lo src/aarch64/sysv.S &&\
+mv -f $depbase.Tpo $depbase.Plo
+src/java_raw_api.c:328:46: warning: 'ffi_java_raw_size' is deprecated
+      [-Wdeprecated-declarations]
+  328 |   ffi_java_raw *raw = (ffi_java_raw*)alloca (ffi_java_raw_size (cif));
+      |                                              ^
+./include/ffi.h:301:56: note: 'ffi_java_raw_size' has been explicitly marked
+      deprecated here
+  301 | size_t ffi_java_raw_size (ffi_cif *cif) __attribute__((deprecated));
+      |                                                        ^
+src/java_raw_api.c:331:3: warning: 'ffi_java_ptrarray_to_raw' is deprecated
+      [-Wdeprecated-declarations]
+  331 |   ffi_java_ptrarray_to_raw (cif, avalue, raw);
+      |   ^
+./include/ffi.h:297:93: note: 'ffi_java_ptrarray_to_raw' has been explicitly
+      marked deprecated here
+  297 |   ...(ffi_cif *cif, void **args, ffi_java_raw *raw) __attribute__((deprecated));
+      |                                                                    ^
+2 warnings generated.
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/types.lo -MD -MP -MF src/.deps/types.Tpo -c src/types.c -o src/types.o >/dev/null 2>&1
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/java_raw_api.lo -MD -MP -MF src/.deps/java_raw_api.Tpo -c src/java_raw_api.c -o src/java_raw_api.o >/dev/null 2>&1
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/prep_cif.lo -MD -MP -MF src/.deps/prep_cif.Tpo -c src/prep_cif.c -o src/prep_cif.o >/dev/null 2>&1
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/raw_api.lo -MD -MP -MF src/.deps/raw_api.Tpo -c src/raw_api.c -o src/raw_api.o >/dev/null 2>&1
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -I. -I./include -Iinclude -I./src -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -MT src/aarch64/sysv.lo -MD -MP -MF src/aarch64/.deps/sysv.Tpo -c src/aarch64/sysv.S  -fPIC -DPIC -o src/aarch64/.libs/sysv.o
+In file included from src/closures.c:544:
+src/dlmalloc.c:3385:7: warning: variable 'nfences' set but not used
+      [-Wunused-but-set-variable]
+ 3385 |   int nfences = 0;
+      |       ^
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/aarch64/ffi.lo -MD -MP -MF src/aarch64/.deps/ffi.Tpo -c src/aarch64/ffi.c -o src/aarch64/ffi.o >/dev/null 2>&1
+./libtool[4576]: can't create temporary file /data/local/sh19ytas.tmp: Permission denied
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -Wall -fexceptions -MT src/tramp.lo -MD -MP -MF src/.deps/tramp.Tpo -c src/tramp.c -o src/tramp.o >/dev/null 2>&1
+./libtool[4576]: can't create temporary file /data/local/sh9059jr.tmp: Permission denied
+./libtool[4576]: can't create temporary file /data/local/sh6tw77r.tmp: Permission denied
+./libtool[4576]: can't create temporary file /data/local/shjyipn5.tmp: Permission denied
+src/closures.c:567:8: error: use of undeclared identifier 'memfd_create'; did
+      you mean 'timer_create'?
+  567 |   fd = memfd_create (name, MFD_CLOEXEC);
+      |        ^~~~~~~~~~~~
+      |        timer_create
+/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include/time.h:407:5: note: 
+      'timer_create' declared here
+  407 | int timer_create(clockid_t __clock, struct sigevent* _Nullable __event, ...
+      |     ^
+src/closures.c:567:39: error: too few arguments to function call, expected 3,
+      have 2
+  567 |   fd = memfd_create (name, MFD_CLOEXEC);
+      |        ~~~~~~~~~~~~                   ^
+/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include/time.h:407:5: note: 
+      'timer_create' declared here
+  407 | int timer_create(clockid_t __clock, struct sigevent* _Nullable __event, timer_t _Nonnull * _Nonnull __timer_ptr);
+      |     ^            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning and 2 errors generated.
+make: *** [Makefile:1320: src/closures.lo] Error 1
+make: *** Waiting for unfinished jobs....
+./libtool[4576]: can't create temporary file /data/local/shcjbxuk.tmp: Permission denied
+./libtool[4576]: can't create temporary file /data/local/shmfxryn.tmp: Permission denied
+libtool: compile:  /data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/bin/clang -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -std=gnu23 -DHAVE_CONFIG_H -I. -I. -I./include -Iinclude -I./src -DANDROID -I/data/data/com.termux/files/home/.buildozer_kasaiman/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/android-x86_64/sysroot/usr/include -I/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a/build/other_builds/python3/arm64-v8a__ndk_target_24/python3/android-build/android-root/include/python3.14 -I. -I./include -Iinclude -I./src -target aarch64-linux-android24 -fomit-frame-pointer -march=armv8-a -fPIC -MT src/aarch64/sysv.lo -MD -MP -MF src/aarch64/.deps/sysv.Tpo -c src/aarch64/sysv.S -o src/aarch64/sysv.o >/dev/null 2>&1
+./libtool[4576]: can't create temporary file /data/local/shae4gxg.tmp: Permission denied
+
+
+  STDERR:
+
+# Command failed: ('/data/data/com.termux/files/usr/bin/python3.14', '-m', 'pythonforandroid.toolchain', 'create', '--dist_name=kasaiman', '--bootstrap=sdl2', '--requirements=python3,kivy,pillow', '--arch=arm64-v8a', '--arch=armeabi-v7a', '--copy-libs', '--color=always', '--storage-dir=/data/data/com.termux/files/home/.buildozer/android/platform/build-arm64-v8a_armeabi-v7a', '--ndk-api=24', '--ignore-setup-py', '--debug')
+# Error code: 1
+# ENVIRONMENT:
+#     SHELL = '/data/data/com.termux/files/usr/bin/sh'
+#     COLORTERM = 'truecolor'
+#     HISTCONTROL = 'ignoreboth'
+#     PKG_CONFIG_PATH = '/data/data/com.termux/files/usr/lib/pkgconfig'
+#     CMAKE_ARGS = ('-DCMAKE_C_COMPILER=/data/data/com.termux/files/usr/bin/aarch64-linux-android-clang '
+ '-DCMAKE_CXX_COMPILER=/data/data/com.termux/files/usr/bin/aarch64-linux-android-clang++')
+#     CMAKE_CXX_COMPILER = '/data/data/com.termux/files/usr/bin/aarch64-linux-android-clang++'
+#     PREFIX = '/data/data/com.termux/files/usr'
+#     JAVA_HOME = '/data/data/com.termux/files/usr/lib/jvm/java-17-openjdk/'
+#     TERMUX_IS_DEBUGGABLE_BUILD = '0'
+#     TERMUX_MAIN_PACKAGE_FORMAT = 'debian'
+#     PWD = '/sdcard/KasaiManBuld'
+#     TERMUX__HOME = '/data/data/com.termux/files/home'
+#     CXX = '/data/data/com.termux/files/usr/bin/aarch64-linux-android-clang++'
+#     TERMUX_VERSION = '0.118.3'
+#     TERMUX_APP__SE_INFO = 'default:targetSdkVersion=28:complete'
+#     TERMUX__ROOTFS_DIR = '/data/data/com.termux/files'
+#     EXTERNAL_STORAGE = '/sdcard'
+#     LD_PRELOAD = '/data/data/com.termux/files/usr/lib/libtermux-exec-ld-preload.so'
+#     HOME = '/data/data/com.termux/files/home'
+#     LANG = 'en_US.UTF-8'
+#     TERMUX_APK_RELEASE = 'F_DROID'
+#     DEX2OATBOOTCLASSPATH = '/apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/core-icu4j.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/smartbondingservice.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/knoxanalyticssdk.jar:/system/framework/fipstimakeystore.jar:/system/framework/timakeystore.jar:/system/framework/knoxsdk.jar:/system/framework/drutils.jar:/system/framework/framework-atb-backward-compatibility.jar:/system/framework/SmpsManager.jar:/system/framework/uibc_java.jar:/system/framework/ICDVerification.jar:/system/framework/mediatek-common.jar:/system/framework/mediatek-framework.jar:/system/framework/mediatek-ims-base.jar'
+#     TMPDIR = '/data/data/com.termux/files/usr/tmp'
+#     ANDROID_DATA = '/data'
+#     TERMUX__PREFIX = '/data/data/com.termux/files/usr'
+#     TERMUX_APP__SE_FILE_CONTEXT = 'u:object_r:app_data_file:s0:c72,c257,c512,c768'
+#     TERM = 'xterm-256color'
+#     TERMUX_APP__LEGACY_DATA_DIR = '/data/data/com.termux'
+#     TEMP = '/data/data/com.termux/files/usr/tmp'
+#     ANDROID_I18N_ROOT = '/apex/com.android.i18n'
+#     SHLVL = '1'
+#     ANDROID__BUILD_VERSION_SDK = '30'
+#     ANDROID_ROOT = '/system'
+#     BOOTCLASSPATH = '/apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/core-icu4j.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/smartbondingservice.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/knoxanalyticssdk.jar:/system/framework/fipstimakeystore.jar:/system/framework/timakeystore.jar:/system/framework/knoxsdk.jar:/system/framework/drutils.jar:/system/framework/framework-atb-backward-compatibility.jar:/system/framework/SmpsManager.jar:/system/framework/uibc_java.jar:/system/framework/ICDVerification.jar:/system/framework/mediatek-common.jar:/system/framework/mediatek-framework.jar:/system/framework/mediatek-ims-base.jar:/apex/com.android.conscrypt/javalib/conscrypt.jar:/apex/com.android.media/javalib/updatable-media.jar:/apex/com.android.mediaprovider/javalib/framework-mediaprovider.jar:/apex/com.android.os.statsd/javalib/framework-statsd.jar:/apex/com.android.permission/javalib/framework-permission.jar:/apex/com.android.sdkext/javalib/framework-sdkextensions.jar:/apex/com.android.wifi/javalib/framework-wifi.jar:/apex/com.android.tethering/javalib/framework-tethering.jar'
+#     CMAKE_C_COMPILER = '/data/data/com.termux/files/usr/bin/aarch64-linux-android-clang'
+#     ANDROID_TZDATA_ROOT = '/apex/com.android.tzdata'
+#     TERMUX__SE_PROCESS_CONTEXT = 'u:r:untrusted_app_27:s0:c72,c257,c512,c768'
+#     TERMUX_APP_PID = '32312'
+#     TMP = '/data/data/com.termux/files/usr/tmp'
+#     PATH = '/data/data/com.termux/files/home/.buildozer/android/platform/apache-ant-1.9.4/bin:/data/data/com.termux/files/usr/bin'
+#     TERMUX_APP__DATA_DIR = '/data/user/0/com.termux'
+#     CC = '/data/data/com.termux/files/usr/bin/aarch64-linux-android-clang'
+#     ANDROID_ART_ROOT = '/apex/com.android.art'
+#     CONFIG_SHELL = '/data/data/com.termux/files/usr/bin/sh'
+#     OLDPWD = '/sdcard/KasaiManBuld'
+#     _ = '/data/data/com.termux/files/usr/bin/buildozer'
+#     PACKAGES_PATH = '/data/data/com.termux/files/home/.buildozer/android/packages'
+#     ANDROIDSDK = '/data/data/com.termux/files/home/.buildozer/android/platform/android-sdk'
+#     ANDROIDNDK = '/data/data/com.termux/files/home/.buildozer/android/platform/android-ndk-r28c'
+#     ANDROIDAPI = '33'
+#     ANDROIDMINAPI = '24'
+# 
+# Buildozer failed to execute the last command
+# The error might be hidden in the log above this error
+# Please read the full log, and search for it before
+# raising an issue with buildozer itself.
+# In case of a bug report, please add a full log with log_level = 2
