@@ -4,6 +4,8 @@
 # See the end of the file for more details and warnings about common mistakes.
 
 [app]
+android.api = 35
+android.minapi = 21
 android.build_tools_version = 35.0.0
 
 # (str) Title of your application
@@ -110,10 +112,8 @@ fullscreen = 0
 #android.features = android.hardware.usb.host
 
 # (int) Target Android API, should be as high as possible.
-android.api = 35
 
 # (int) Minimum API your APK / AAB will support.
-android.minapi = 24
 
 # (int) Android SDK version to use
 #android.sdk = 20
