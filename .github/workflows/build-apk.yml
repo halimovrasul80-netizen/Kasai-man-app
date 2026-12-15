@@ -27,14 +27,15 @@ jobs:
 
       - name: Build Android APK
         run: |
-          set -o pipefail
-          buildozer android debug 2>&1 | tee build.log
-          rc=$?
-          if [ $rc -ne 0 ]; then
-            echo "=== LAST ERRORS BEFORE ENVIRONMENT ==="
-            grep -n -C 8 -E "Command failed|Error code|FAILURE|error:|Exception|Traceback|build-tools" build.log | head -n 80
-            exit $rc
-          fi
+          python3 -c '
+          p = "buildozer.spec"
+          lines = open(p, encoding="utf-8").readlines()
+          lines = [l for l in lines if not l.strip().startswith(("android.build_tools_version", "android.api =", "android.minapi ="))]
+          txt = "".join(lines)
+          txt = txt.replace("[app]\n", "[app]\nandroid.api = 35\nandroid.minapi = 21\nandroid.build_tools_version = 35.0.0\n", 1)
+          open(p, "w", encoding="utf-8").write(txt)
+          '
+          buildozer android debug
 
       - name: Upload APK artifact
         if: success()
