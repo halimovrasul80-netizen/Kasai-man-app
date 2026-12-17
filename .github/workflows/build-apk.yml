@@ -33,10 +33,35 @@ jobs:
           echo "JAVA_HOME=/opt/java17" >> $GITHUB_ENV
           /opt/java17/bin/java -version
 
-      - name: Install Python build tools
+      - name: Install Python build tools and cgi shim
         run: |
           python -m pip install --upgrade pip
           python -m pip install "setuptools<70" "wheel<0.45" "cython==0.29.36" buildozer
+          python -c '
+          import os, sysconfig
+          shim = """import sys, types
+if "cgi" not in sys.modules:
+    m = types.ModuleType("cgi")
+    def parse_header(line):
+        parts = [p.strip() for p in str(line).split(";")]
+        key = parts[0].lower() if parts else ""
+        params = {}
+        for item in parts[1:]:
+            if "=" in item:
+                k, v = item.split("=", 1)
+                params[k.strip().lower()] = v.strip().strip("\\"")
+        return key, params
+    m.parse_header = parse_header
+    sys.modules["cgi"] = m
+"""
+          for d in {sysconfig.get_path("purelib"), sysconfig.get_path("platlib"), os.path.dirname(os.__file__)}:
+              if d and os.path.isdir(d):
+                  try:
+                      with open(os.path.join(d, "sitecustomize.py"), "w", encoding="utf-8") as f:
+                          f.write(shim)
+                  except OSError:
+                      pass
+          '
 
       - name: Prepare Android SDK build-tools
         run: |
