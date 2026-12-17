@@ -35,7 +35,8 @@ jobs:
 
       - name: Install Python build tools
         run: |
-          pip install --upgrade pip "cython==0.29.36" "legacy-cgi" buildozer
+          python -m pip install --upgrade pip
+          python -m pip install "setuptools<70" "wheel<0.45" "cython==0.29.36" buildozer
 
       - name: Prepare Android SDK build-tools
         run: |
