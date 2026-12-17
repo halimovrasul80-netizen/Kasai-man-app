@@ -79,8 +79,8 @@ jobs:
             echo "==============================="
             echo "ERROR SUMMARY FOR KASAI MAN"
             echo "==============================="
-            grep -niE "no module named|config\.pxi|modulenotfounderror|fatal error:|undefined reference" /tmp/buildozer.log | tail -n 20 || true
-            grep -B 20 -A 2 "# Buildozer failed to execute the last command" /tmp/buildozer.log || tail -n 30 /tmp/buildozer.log
+            grep -v "^#" /tmp/buildozer.log | tail -n 15
+            grep -niE "no module named|config\.pxi|modulenotfounderror|fatal error:|undefined reference" /tmp/buildozer.log | tail -n 10 || true
             exit 1
           }
 
