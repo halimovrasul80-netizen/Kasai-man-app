@@ -52,6 +52,8 @@ def main():
         "/usr/local/lib/python*",
         os.path.expanduser("~/.buildozer/**/site-packages"),
         os.path.expanduser("~/.buildozer/**/lib/python*"),
+        os.path.expanduser("~/.buildozer/**/cpython-*"),
+        "build/**/cpython-*",
     ]
     for pat in patterns:
         for d in glob.glob(pat, recursive=True):
