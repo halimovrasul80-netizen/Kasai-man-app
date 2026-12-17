@@ -72,6 +72,77 @@ jobs:
                       os.system("sudo cp /tmp/compat.m4 " + out_path)
           '
 
+      - name: Install cgi module into python stdlib and site-packages
+        run: |
+          python3 -c '
+          import glob, os, sysconfig
+
+          cgi_code = """import html, io, os, re, sys, urllib.parse, warnings
+
+def parse_header(line):
+    parts = [p.strip() for p in str(line).split(";")]
+    key = parts[0].lower() if parts else ""
+    pdict = {}
+    for item in parts[1:]:
+        if "=" in item:
+            k, v = item.split("=", 1)
+            k = k.strip().lower()
+            v = v.strip()
+            if len(v) >= 2 and v[0] == v[-1] and v[0] in ("\\x27", "\\x22"):
+                v = v[1:-1]
+            pdict[k] = v
+    return key, pdict
+
+def escape(s, quote=None):
+    return html.escape(s, quote=bool(quote))
+
+class FieldStorage:
+    def __init__(self, *args, **kwargs):
+        self.list = []
+        self.value = None
+    def getfirst(self, key, default=None):
+        return default
+    def getlist(self, key):
+        return []
+    def __contains__(self, key):
+        return False
+    def __getitem__(self, key):
+        raise KeyError(key)
+    def keys(self):
+        return []
+"""
+
+          targets = set()
+          for p in (sysconfig.get_path("purelib"), sysconfig.get_path("platlib"), sysconfig.get_path("stdlib")):
+              if p:
+                  targets.add(p)
+          for pattern in [
+              "/opt/hostedtoolcache/Python/**/lib/python*/site-packages",
+              "/opt/hostedtoolcache/Python/**/lib/python*",
+              "/usr/lib/python*/site-packages",
+              "/usr/lib/python*",
+              "/usr/local/lib/python*/site-packages",
+              "/usr/local/lib/python*",
+              os.path.expanduser("~/.buildozer/**/site-packages"),
+              os.path.expanduser("~/.buildozer/**/lib/python*"),
+          ]:
+              for d in glob.glob(pattern, recursive=True):
+                  if os.path.isdir(d) and not d.endswith(".dist-info") and not d.endswith(".egg-info"):
+                      targets.add(d)
+
+          written = 0
+          for d in sorted(targets):
+              try:
+                  target_file = os.path.join(d, "cgi.py")
+                  if not os.path.exists(target_file):
+                      with open(target_file, "w", encoding="utf-8") as f:
+                          f.write(cgi_code)
+                      written += 1
+              except OSError:
+                  pass
+          print("Wrote cgi.py to", written, "directories")
+          '
+
       - name: Build Android APK
         run: |
           set -o pipefail
