@@ -72,53 +72,8 @@ jobs:
                       os.system("sudo cp /tmp/compat.m4 " + out_path)
           '
 
-      - name: Patch cgi module with sudo
-        run: |
-          python3 patch_cgi.py
-          for d in $(find /opt /usr/lib /usr/local/lib "$HOME/.buildozer" -maxdepth 5 -type d \( -name "site-packages" -o -name "python3*" \) 2>/dev/null); do
-            if [ -d "$d" ] && [ ! -f "$d/cgi.py" ]; then
-              sudo cp patch_cgi.py /tmp/patch_cgi_runner.py
-              sudo python3 -c '
-import os, sys
-target = sys.argv[1]
-code = """import html
-
-def parse_header(line):
-    parts = [p.strip() for p in str(line).split(";")]
-    key = parts[0].lower() if parts else ""
-    pdict = {}
-    for item in parts[1:]:
-        if "=" in item:
-            k, v = item.split("=", 1)
-            pdict[k.strip().lower()] = v.strip().strip("\\x27\\x22")
-    return key, pdict
-
-def escape(s, quote=None):
-    return html.escape(s, quote=bool(quote))
-
-class FieldStorage:
-    def __init__(self, *args, **kwargs):
-        self.list = []
-        self.value = None
-    def getfirst(self, key, default=None):
-        return default
-    def getlist(self, key):
-        return []
-    def __contains__(self, key):
-        return False
-    def __getitem__(self, key):
-        raise KeyError(key)
-    def keys(self):
-        return []
-"""
-try:
-    with open(os.path.join(target, "cgi.py"), "w", encoding="utf-8") as f:
-        f.write(code)
-except OSError:
-    pass
-' "$d" || true
-            fi
-          done
+      - name: Patch cgi module
+        run: python3 patch_cgi.py
 
       - name: Build Android APK
         run: |

@@ -1,5 +1,6 @@
 import glob
 import os
+import subprocess
 import sysconfig
 
 CGI_SRC = """import html
@@ -60,17 +61,24 @@ def main():
             if os.path.isdir(d) and not d.endswith((".dist-info", ".egg-info")):
                 dirs.add(d)
 
-    count = 0
+    written = 0
     for d in sorted(dirs):
+        fp = os.path.join(d, "cgi.py")
+        if os.path.exists(fp):
+            continue
         try:
-            fp = os.path.join(d, "cgi.py")
-            if not os.path.exists(fp):
-                with open(fp, "w", encoding="utf-8") as f:
-                    f.write(CGI_SRC)
-                count += 1
+            with open(fp, "w", encoding="utf-8") as f:
+                f.write(CGI_SRC)
+            written += 1
         except OSError:
-            pass
-    print("Patched cgi.py in directories:", count)
+            try:
+                cmd = ["sudo", "python3", "-c", "import sys; open(sys.argv[1], 'w', encoding='utf-8').write(sys.argv[2])", fp, CGI_SRC]
+                subprocess.run(cmd, check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                if os.path.exists(fp):
+                    written += 1
+            except OSError:
+                pass
+    print("Patched cgi.py in directories:", written)
 
 if __name__ == "__main__":
     main()
