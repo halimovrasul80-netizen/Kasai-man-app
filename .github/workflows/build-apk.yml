@@ -79,8 +79,8 @@ jobs:
             echo "==============================="
             echo "ERROR SUMMARY FOR KASAI MAN"
             echo "==============================="
-            grep -n -C 5 "No module named 'cgi'" /tmp/buildozer.log || true
-            grep -niE "error:|fatal error:|undefined reference|no such file|autoreconf|command failed|error code:|modulenotfounderror" /tmp/buildozer.log | tail -n 25
+            grep -ni -C 8 "cgi" /tmp/buildozer.log || true
+            tail -n 45 /tmp/buildozer.log
             exit 1
           }
 
