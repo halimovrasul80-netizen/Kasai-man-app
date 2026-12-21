@@ -70,35 +70,7 @@ jobs:
                       with open("/tmp/compat.m4", "w") as f:
                           f.write(macro)
                       os.system("sudo cp /tmp/compat.m4 " + out_path)
-          '
 
-      - name: Patch cgi module
-
-      - name: Ensure cgi module exists for python-for-android
-        run: |
-          python3 - <<'EOF'
-          import base64, pathlib, sys
-          code = base64.b64decode('aW1wb3J0IGh0bWwKZGVmIGVzY2FwZShzLCBxdW90ZT1Ob25lKToKICAgIHJldHVybiBodG1sLmVzY2FwZShzLCBxdW90ZT1ib29sKHF1b3RlKSkKZGVmIHBhcnNlX2hlYWRlcihsaW5lKToKICAgIHBhcnRzID0gW3guc3RyaXAoKSBmb3IgeCBpbiBzdHIobGluZSkuc3BsaXQoJzsnKV0KICAgIGtleSA9IHBhcnRzWzBdLmxvd2VyKCkKICAgIHBhcmFtcyA9IHt9CiAgICBmb3IgcGFydCBpbiBwYXJ0c1sxOl06CiAgICAgICAgaWYgJz0nIGluIHBhcnQ6CiAgICAgICAgICAgIGssIHYgPSBwYXJ0LnNwbGl0KCc9JywgMSkKICAgICAgICAgICAgcGFyYW1zW2suc3RyaXAoKS5sb3dlcigpXSA9IHYuc3RyaXAoKS5zdHJpcCgnIicpCiAgICByZXR1cm4ga2V5LCBwYXJhbXMK').decode('utf-8')
-          roots = [pathlib.Path('/opt/hostedtoolcache/Python'), pathlib.Path('/usr/lib'), pathlib.Path('/usr/local/lib'), pathlib.Path.home() / '.buildozer']
-          targets = set()
-          for r in roots:
-              if r.exists():
-                  for sp in r.rglob('site-packages'): targets.add(sp)
-                  for sp in r.rglob('dist-packages'): targets.add(sp)
-          for sp in sys.path:
-              if 'site-packages' in sp or 'dist-packages' in sp:
-                  targets.add(pathlib.Path(sp))
-          written = 0
-          for sp in sorted(targets):
-              try:
-                  sp.mkdir(parents=True, exist_ok=True)
-                  written += 1
-              except Exception:
-                  pass
-          EOF
-      - name: Check pythonforandroid cgi import
-        run: |
-          which python3; python3 -c "import sys; print(sys.executable); import cgi; print(cgi.__file__)" || true
       - name: Build Android APK
         run: |
           set -o pipefail
