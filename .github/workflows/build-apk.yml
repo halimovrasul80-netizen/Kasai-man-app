@@ -131,6 +131,7 @@ jobs:
                   print('Patched:', d)
           EOF
           export PYTHONPATH=/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages:$PYTHONPATH
+          python3 -m pip install --break-system-packages legacy-cgi || true
           stdbuf -oL -eL buildozer android debug 2>&1 | tee /tmp/buildozer.log || {
             echo "==============================="
             echo "ERROR SUMMARY FOR KASAI MAN"
