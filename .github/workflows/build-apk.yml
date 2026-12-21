@@ -89,7 +89,7 @@ jobs:
               '    return key, params\n'
           )
           paths = [
-              pathlib.Path.home() / '.local/lib/python3.11/site-packages',
+              pathlib.Path.home() / '.local/lib/python3.10/site-packages',
           ]
           for d in paths:
               if d.exists():
