@@ -78,10 +78,27 @@ jobs:
       - name: Ensure cgi module exists for python-for-android
         run: |
           python3 -c '
-          import importlib.util, pathlib, sysconfig
-          if importlib.util.find_spec("cgi") is None:
-              p = pathlib.Path(sysconfig.get_paths()["purelib"]) / "cgi.py"
-              p.write_text("import html\ndef escape(s, quote=None): return html.escape(s, quote=bool(quote))\ndef parse_header(line): return line.split(\";\")[0].strip().lower(), {}\n", encoding="utf-8")
+          import pathlib, sys
+          code = "import html, re\ndef escape(s, quote=None): return html.escape(s, quote=bool(quote))\ndef parse_header(line):\n    parts = [p.strip() for p in str(line).split(";")]\n    key = parts[0].lower()\n    params = {}\n    for part in parts[1:]:\n        if "=" in part:\n            k, v = part.split("=", 1)\n            params[k.strip().lower()] = v.strip().strip("\"")\n    return key, params\n"
+          roots = [pathlib.Path("/opt/hostedtoolcache/Python"), pathlib.Path("/usr/lib"), pathlib.Path("/usr/local/lib"), pathlib.Path.home() / ".buildozer"]
+          targets = set()
+          for r in roots:
+              if r.exists():
+                  for sp in r.rglob("site-packages"): targets.add(sp)
+                  for sp in r.rglob("dist-packages"): targets.add(sp)
+          for p in sys.path:
+              if "site-packages" in p or "dist-packages" in p:
+                  targets.add(pathlib.Path(p))
+          written = 0
+          for sp in sorted(targets):
+              try:
+                  sp.mkdir(parents=True, exist_ok=True)
+                  f = sp / "cgi.py"
+                  f.write_text(code, encoding="utf-8")
+                  written += 1
+              except Exception:
+                  pass
+          print("Wrote cgi.py to", written, "dirs")
           '
       - name: Build Android APK
         run: |
