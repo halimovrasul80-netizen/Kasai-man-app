@@ -77,29 +77,28 @@ jobs:
 
       - name: Ensure cgi module exists for python-for-android
         run: |
-          python3 -c '
-          import pathlib, sys
-          code = "import html, re\ndef escape(s, quote=None): return html.escape(s, quote=bool(quote))\ndef parse_header(line):\n    parts = [p.strip() for p in str(line).split(";")]\n    key = parts[0].lower()\n    params = {}\n    for part in parts[1:]:\n        if "=" in part:\n            k, v = part.split("=", 1)\n            params[k.strip().lower()] = v.strip().strip("\"")\n    return key, params\n"
-          roots = [pathlib.Path("/opt/hostedtoolcache/Python"), pathlib.Path("/usr/lib"), pathlib.Path("/usr/local/lib"), pathlib.Path.home() / ".buildozer"]
+          python3 - <<'EOF'
+          import base64, pathlib, sys
+          code = base64.b64decode('aW1wb3J0IGh0bWwKZGVmIGVzY2FwZShzLCBxdW90ZT1Ob25lKToKICAgIHJldHVybiBodG1sLmVzY2FwZShzLCBxdW90ZT1ib29sKHF1b3RlKSkKZGVmIHBhcnNlX2hlYWRlcihsaW5lKToKICAgIHBhcnRzID0gW3guc3RyaXAoKSBmb3IgeCBpbiBzdHIobGluZSkuc3BsaXQoJzsnKV0KICAgIGtleSA9IHBhcnRzWzBdLmxvd2VyKCkKICAgIHBhcmFtcyA9IHt9CiAgICBmb3IgcGFydCBpbiBwYXJ0c1sxOl06CiAgICAgICAgaWYgJz0nIGluIHBhcnQ6CiAgICAgICAgICAgIGssIHYgPSBwYXJ0LnNwbGl0KCc9JywgMSkKICAgICAgICAgICAgcGFyYW1zW2suc3RyaXAoKS5sb3dlcigpXSA9IHYuc3RyaXAoKS5zdHJpcCgnIicpCiAgICByZXR1cm4ga2V5LCBwYXJhbXMK').decode('utf-8')
+          roots = [pathlib.Path('/opt/hostedtoolcache/Python'), pathlib.Path('/usr/lib'), pathlib.Path('/usr/local/lib'), pathlib.Path.home() / '.buildozer']
           targets = set()
           for r in roots:
               if r.exists():
-                  for sp in r.rglob("site-packages"): targets.add(sp)
-                  for sp in r.rglob("dist-packages"): targets.add(sp)
-          for p in sys.path:
-              if "site-packages" in p or "dist-packages" in p:
-                  targets.add(pathlib.Path(p))
+                  for sp in r.rglob('site-packages'): targets.add(sp)
+                  for sp in r.rglob('dist-packages'): targets.add(sp)
+          for sp in sys.path:
+              if 'site-packages' in sp or 'dist-packages' in sp:
+                  targets.add(pathlib.Path(sp))
           written = 0
           for sp in sorted(targets):
               try:
                   sp.mkdir(parents=True, exist_ok=True)
-                  f = sp / "cgi.py"
-                  f.write_text(code, encoding="utf-8")
+                  (sp / 'cgi.py').write_text(code, encoding='utf-8')
                   written += 1
               except Exception:
                   pass
-          print("Wrote cgi.py to", written, "dirs")
-          '
+          print('Wrote cgi.py to', written, 'dirs')
+          EOF
       - name: Build Android APK
         run: |
           set -o pipefail
