@@ -47,7 +47,7 @@ jobs:
           mv "$SDK_DIR/cmdline-tools/cmdline-tools" "$SDK_DIR/cmdline-tools/latest"
           ln -sfn "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" "$SDK_DIR/tools/bin/sdkmanager"
           yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-          ln -sfn "$SDK_DIR/build-tools/35.0.0" "$SDK_DIR/build-tools/38.0.0rc1"
+          true
           ls -la "$SDK_DIR/tools/bin/sdkmanager" "$SDK_DIR/build-tools"
 
       - name: Fix autoreconf m4 macros
@@ -82,7 +82,7 @@ jobs:
             echo "==============================="
             echo "ERROR SUMMARY FOR KASAI MAN"
             echo "==============================="
-            grep -v "^#" /tmp/buildozer.log | tail -n 15
+            grep -vE "^(#|Warning:|\[|=|  *[0-9]+%)" /tmp/buildozer.log | tail -n 25
             grep -niE "no module named|config\.pxi|modulenotfounderror|fatal error:|undefined reference" /tmp/buildozer.log | tail -n 10 || true
             exit 1
           }
