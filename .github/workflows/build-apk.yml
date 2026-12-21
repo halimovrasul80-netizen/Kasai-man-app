@@ -1,15 +1,13 @@
-name: Build APK
+name: build
 
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -21,171 +19,51 @@ jobs:
 
       - name: Install system packages
         run: |
-          sudo apt-get update -y
-          sudo apt-get install -y --no-install-recommends git zip unzip autoconf automake libtool libltdl-dev pkg-config zlib1g-dev libncurses-dev libffi-dev libssl-dev ca-certificates curl
-
-      - name: Install Java 17
-        run: |
-          curl -sSL "https://api.adoptium.net/v3/binary/latest/17/ga/linux/x64/jdk/hotspot/normal/eclipse?project=jdk" -o /tmp/jdk17.tar.gz
-          sudo mkdir -p /opt/java17
-          sudo tar -xzf /tmp/jdk17.tar.gz -C /opt/java17 --strip-components=1
-          echo "/opt/java17/bin" >> $GITHUB_PATH
-          echo "JAVA_HOME=/opt/java17" >> $GITHUB_ENV
-          /opt/java17/bin/java -version
+          sudo apt-get update
+          sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
 
       - name: Install Python build tools
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install "setuptools<70" "wheel<0.45" "cython==0.29.36" buildozer
-
-      - name: Prepare Android SDK build-tools
-        run: |
-          SDK_DIR="$HOME/.buildozer/android/platform/android-sdk"
-          mkdir -p "$SDK_DIR/cmdline-tools" "$SDK_DIR/build-tools" "$SDK_DIR/tools/bin"
-          curl -sSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdtools.zip
-          unzip -q /tmp/cmdtools.zip -d "$SDK_DIR/cmdline-tools"
-          mv "$SDK_DIR/cmdline-tools/cmdline-tools" "$SDK_DIR/cmdline-tools/latest"
-          ln -sfn "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" "$SDK_DIR/tools/bin/sdkmanager"
-          yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-          true
-          ls -la "$SDK_DIR/tools/bin/sdkmanager" "$SDK_DIR/build-tools"
+          python -m pip install --upgrade pip wheel setuptools cython==0.29.36 buildozer
 
       - name: Fix autoreconf m4 macros
         run: |
-      - name: Ensure cgi module for p4a
-        run: |
-          python3 - <<'EOF'
-          import os, pathlib, sys, sysconfig
-
-          stub = '''def parse_header(line):
-              parts = [x.strip() for x in str(line).split(";")]
-              key = parts[0].lower()
-              params = {}
-              for part in parts[1:]:
-                  if "=" in part:
-                      k, v = part.split("=", 1)
-                      params[k.strip().lower()] = v.strip().strip('"')
-              return key, params
-          '''
-
-          targets = set()
-          for py_bin in [
-              sys.executable,
-              "/opt/hostedtoolcache/Python/3.10.22/x64/bin/python",
-              "/opt/hostedtoolcache/Python/3.10.22/x64/bin/python3",
-          ]:
-              p_bin = pathlib.Path(py_bin)
-              if p_bin.exists():
-                  base = p_bin.parent.parent
-                  targets.add(base / "lib/python3.10/cgi.py")
-                  targets.add(base / "lib/python3.10/site-packages/cgi.py")
-
-          for key in ("stdlib", "platstdlib", "purelib", "platlib"):
-              try:
-                  val = sysconfig.get_path(key)
-                  if val:
-                      targets.add(pathlib.Path(val) / "cgi.py")
-              except Exception:
-                  pass
-
-          targets.add(pathlib.Path.home() / ".local/lib/python3.10/site-packages/cgi.py")
-
-          for t in sorted(targets):
-              try:
-                  t.parent.mkdir(parents=True, exist_ok=True)
-                  t.write_text(stub, encoding="utf-8")
-                  print("OK:", t)
-              except Exception as e:
-                  print("SKIP:", t, e)
-          EOF
-          /opt/hostedtoolcache/Python/3.10.22/x64/bin/python -c "import cgi; print('cgi imported OK:', cgi.__file__)"
-      - name: Prepare cgi shim for p4a and buildozer
-        run: |
-          python3 - <<'EOF'
-          import os, pathlib, shutil
-
-          shim_dir = pathlib.Path("/tmp/p4a_cgi_shim")
-          shim_dir.mkdir(parents=True, exist_ok=True)
-          shim_file = shim_dir / "cgi.py"
-          shim_file.write_text(
-              "def parse_header(line):
-"
-              "    parts = [x.strip() for x in str(line).split(';')]
-"
-              "    key = parts[0].lower()
-"
-              "    params = {}
-"
-              "    for part in parts[1:]:
-"
-              "        if '=' in part:
-"
-              "            k, v = part.split('=', 1)
-"
-              "            params[k.strip().lower()] = v.strip().strip('"')
-"
-              "    return key, params
-"
-              "def escape(s, quote=False):
-"
-              "    s = str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
-"
-              "    if quote:
-"
-              "        s = s.replace('"', '&quot;')
-"
-              "    return s
-",
-              encoding="utf-8",
-          )
-
-          roots = [
-              pathlib.Path("/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10"),
-              pathlib.Path("/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages"),
-              pathlib.Path.home() / ".local/lib/python3.10/site-packages",
-          ]
-          for r in roots:
-              if r.is_dir():
-                  try:
-                      shutil.copy2(shim_file, r / "cgi.py")
-                  except Exception:
-                      pass
-
-          bdir = pathlib.Path("/home/runner/.buildozer")
-          if bdir.is_dir():
-              for root, dirs, _ in os.walk(bdir):
-                  if "site-packages" in dirs:
+          python - <<'PY'
+          import glob, os
+          macro = "AC_DEFUN([LT_SYS_SYMBOL_USCORE], [m4_require([AC_CANONICAL_HOST]) AC_MSG_CHECKING([for _ prefix in compiled symbols]) sys_symbol_underscore=no AC_MSG_RESULT([no])])\n"
+          found = False
+          for base in ("/usr/share/aclocal", "/usr/local/share/aclocal"):
+              if os.path.isdir(base):
+                  for path in glob.glob(os.path.join(base, "*.m4")):
                       try:
-                          shutil.copy2(shim_file, pathlib.Path(root) / "site-packages" / "cgi.py")
-                      except Exception:
+                          if "LT_SYS_SYMBOL_USCORE" in open(path, encoding="utf-8", errors="ignore").read():
+                              found = True
+                      except OSError:
                           pass
+          if not found and os.path.isdir("/usr/share/aclocal"):
+              with open("/tmp/compat.m4", "w", encoding="utf-8") as f:
+                  f.write(macro)
+              os.system("sudo cp /tmp/compat.m4 /usr/share/aclocal/lt_sys_symbol_uscore_compat.m4")
+          PY
 
-          env_file = os.environ.get("GITHUB_ENV")
-          if env_file:
-              with open(env_file, "a", encoding="utf-8") as f:
-                  prev = os.environ.get("PYTHONPATH", "")
-                  f.write(f"PYTHONPATH=/tmp/p4a_cgi_shim:{prev}
-")
-          EOF
-          /opt/hostedtoolcache/Python/3.10.22/x64/bin/python -c "import cgi; print('CGI_OK', cgi.__file__)"
+      - name: Prepare cgi shim
+        run: |
+          mkdir -p /tmp/p4a_cgi_shim
+          cp scripts/cgi_shim.py /tmp/p4a_cgi_shim/cgi.py
+          for d in /opt/hostedtoolcache/Python/3.10.*/x64/lib/python3.10 /opt/hostedtoolcache/Python/3.10.*/x64/lib/python3.10/site-packages "$HOME/.local/lib/python3.10/site-packages"; do
+            if [ -d "$d" ]; then
+              cp -f scripts/cgi_shim.py "$d/cgi.py" || true
+            fi
+          done
+          echo "PYTHONPATH=/tmp/p4a_cgi_shim:${PYTHONPATH:-}" >> "$GITHUB_ENV"
+          python -c "import cgi; print('CGI_OK', cgi.__file__)"
+
       - name: Build Android APK
         run: |
           set -o pipefail
-          stdbuf -oL -eL env PYTHONPATH="$PWD:${PYTHONPATH:-}" export PYTHONPATH="/tmp/p4a_shim:${PYTHONPATH:-}" && mkdir -p /tmp/p4a_shim && python3 -c "import pathlib; pathlib.Path('/tmp/p4a_shim/cgi.py').write_text('def parse_header(line):\n parts=[x.strip() for x in str(line).split(\";\")]; return parts[0].lower(), {}\n')" && PYTHONPATH=/tmp/p4a_cgi_shim:${PYTHONPATH:-} buildozer android debug 2>&1 | tee /tmp/buildozer.log || {
-            echo "==============================="
-            echo "ERROR SUMMARY FOR KASAI MAN"
-            echo "==============================="
-            grep -vE "^(#|Warning:|\[|=|  *[0-9]+%)" /tmp/buildozer.log | tail -n 25
-            grep -niE "no module named|config\.pxi|modulenotfounderror|fatal error:|undefined reference" /tmp/buildozer.log | tail -n 10 || true
-            echo "--- LAST 40 LINES ---"
-            tail -n 40 /tmp/buildozer.log || true
-            echo "--- REAL ERRORS ---"
-            grep -v "^#" /tmp/buildozer.log | grep -iE "traceback|modulenotfounderror|no module named|fatal error|clang:|ld:|undefined reference|command failed|error:" | tail -n 30 || true
-            exit 1
-          }
+          PYTHONPATH=/tmp/p4a_cgi_shim:${PYTHONPATH:-} buildozer android debug
 
       - name: Upload APK artifact
-        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: kasai-man-apk
