@@ -78,7 +78,7 @@ jobs:
       - name: Build Android APK
         run: |
           set -o pipefail
-          buildozer android debug > /tmp/buildozer.log 2>&1 || {
+          stdbuf -oL -eL buildozer android debug 2>&1 | tee /tmp/buildozer.log || {
             echo "==============================="
             echo "ERROR SUMMARY FOR KASAI MAN"
             echo "==============================="
