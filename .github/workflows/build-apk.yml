@@ -102,6 +102,32 @@ jobs:
       - name: Build Android APK
         run: |
           set -o pipefail
+          python3 - <<'EOF'
+          import pathlib, sys
+          cgi_stub = (
+              'import html\n'
+              'def escape(s, quote=None): return html.escape(s, quote=bool(quote))\n'
+              'def parse_header(line):\n'
+              '    parts = [x.strip() for x in str(line).split(";")]\n'
+              '    key = parts[0].lower()\n'
+              '    params = {}\n'
+              '    for part in parts[1:]:\n'
+              '        if "=" in part:\n'
+              '            k, v = part.split("=", 1)\n'
+              '            params[k.strip().lower()] = v.strip().strip("\"")\n'
+              '    return key, params\n'
+          )
+          paths = [
+              pathlib.Path('/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages'),
+              pathlib.Path('/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11'),
+              pathlib.Path.home() / '.local/lib/python3.11/site-packages',
+          ]
+          for d in paths:
+              if d.exists():
+                  (d / 'cgi.py').write_text(cgi_stub, encoding='utf-8')
+                  print('Patched:', d)
+          EOF
+          export PYTHONPATH=/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages:$PYTHONPATH
           stdbuf -oL -eL buildozer android debug 2>&1 | tee /tmp/buildozer.log || {
             echo "==============================="
             echo "ERROR SUMMARY FOR KASAI MAN"
