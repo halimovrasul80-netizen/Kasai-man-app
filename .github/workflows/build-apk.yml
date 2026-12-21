@@ -75,28 +75,14 @@ jobs:
       - name: Patch cgi module
         run: python3 patch_cgi.py
 
-            - name: Ensure cgi module exists for python-for-android
+      - name: Ensure cgi module exists for python-for-android
         run: |
-          python3 - <<'PY'
+          python3 -c '
           import importlib.util, pathlib, sysconfig
           if importlib.util.find_spec("cgi") is None:
-              dest = pathlib.Path(sysconfig.get_paths()["purelib"]) / "cgi.py"
-              dest.write_text(
-                  "import html, re\n"
-                  "def escape(s, quote=None): return html.escape(s, quote=bool(quote))\n"
-                  "def parse_header(line):\n"
-                  "    parts = [p.strip() for p in line.split(";")]\n"
-                  "    key = parts[0].lower()\n"
-                  "    params = {}\n"
-                  "    for p in parts[1:]:\n"
-                  "        if "=" in p:\n"
-                  "            k, v = p.split("=", 1)\n"
-                  "            params[k.strip().lower()] = v.strip().strip("\"")\n"
-                  "    return key, params\n",
-                  encoding="utf-8",
-              )
-              print("Wrote fallback cgi.py to", dest)
-          PY
+              p = pathlib.Path(sysconfig.get_paths()["purelib"]) / "cgi.py"
+              p.write_text("import html\ndef escape(s, quote=None): return html.escape(s, quote=bool(quote))\ndef parse_header(line): return line.split(\";\")[0].strip().lower(), {}\n", encoding="utf-8")
+          '
       - name: Build Android APK
         run: |
           set -o pipefail
