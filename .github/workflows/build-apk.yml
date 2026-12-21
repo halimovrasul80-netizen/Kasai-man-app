@@ -17,7 +17,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.10"
 
       - name: Install system packages
         run: |
@@ -73,7 +73,6 @@ jobs:
           '
 
       - name: Patch cgi module
-        run: python3 patch_cgi.py
 
       - name: Ensure cgi module exists for python-for-android
         run: |
@@ -93,11 +92,9 @@ jobs:
           for sp in sorted(targets):
               try:
                   sp.mkdir(parents=True, exist_ok=True)
-                  (sp / 'cgi.py').write_text(code, encoding='utf-8')
                   written += 1
               except Exception:
                   pass
-          print('Wrote cgi.py to', written, 'dirs')
           EOF
       - name: Check pythonforandroid cgi import
         run: |
@@ -107,7 +104,6 @@ jobs:
           set -o pipefail
           python3 - <<'EOF'
           import pathlib, sys
-          cgi_stub = (
               'import html\n'
               'def escape(s, quote=None): return html.escape(s, quote=bool(quote))\n'
               'def parse_header(line):\n'
@@ -121,17 +117,12 @@ jobs:
               '    return key, params\n'
           )
           paths = [
-              pathlib.Path('/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages'),
-              pathlib.Path('/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11'),
               pathlib.Path.home() / '.local/lib/python3.11/site-packages',
           ]
           for d in paths:
               if d.exists():
-                  (d / 'cgi.py').write_text(cgi_stub, encoding='utf-8')
                   print('Patched:', d)
           EOF
-          export PYTHONPATH=/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages:$PYTHONPATH
-          python3 -m pip install --break-system-packages legacy-cgi || true
           stdbuf -oL -eL env PYTHONPATH="$PWD:${PYTHONPATH:-}" buildozer android debug 2>&1 | tee /tmp/buildozer.log || {
             echo "==============================="
             echo "ERROR SUMMARY FOR KASAI MAN"
