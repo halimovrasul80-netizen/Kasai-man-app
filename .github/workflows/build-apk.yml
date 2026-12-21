@@ -55,7 +55,7 @@ jobs:
       - name: Ensure cgi module for p4a
         run: |
           python3 - <<'EOF'
-          import pathlib, sysconfig
+          import os, pathlib, sys, sysconfig
 
           stub = '''def parse_header(line):
               parts = [x.strip() for x in str(line).split(";")]
@@ -68,26 +68,37 @@ jobs:
               return key, params
           '''
 
-          dirs = set()
-          for scheme in ("posix_prefix", "posix_user"):
+          targets = set()
+          for py_bin in [
+              sys.executable,
+              "/opt/hostedtoolcache/Python/3.10.22/x64/bin/python",
+              "/opt/hostedtoolcache/Python/3.10.22/x64/bin/python3",
+          ]:
+              p_bin = pathlib.Path(py_bin)
+              if p_bin.exists():
+                  base = p_bin.parent.parent
+                  targets.add(base / "lib/python3.10/cgi.py")
+                  targets.add(base / "lib/python3.10/site-packages/cgi.py")
+
+          for key in ("stdlib", "platstdlib", "purelib", "platlib"):
               try:
-                  d = sysconfig.get_path("purelib", scheme)
-                  if d:
-                      dirs.add(pathlib.Path(d))
+                  val = sysconfig.get_path(key)
+                  if val:
+                      targets.add(pathlib.Path(val) / "cgi.py")
               except Exception:
                   pass
-          dirs.add(pathlib.Path.home() / ".local/lib/python3.10/site-packages")
 
-          for d in dirs:
+          targets.add(pathlib.Path.home() / ".local/lib/python3.10/site-packages/cgi.py")
+
+          for t in sorted(targets):
               try:
-                  d.mkdir(parents=True, exist_ok=True)
-                  target = d / "cgi.py"
-                  target.write_text(stub, encoding="utf-8")
-                  print("Wrote cgi.py to:", target)
+                  t.parent.mkdir(parents=True, exist_ok=True)
+                  t.write_text(stub, encoding="utf-8")
+                  print("OK:", t)
               except Exception as e:
-                  print("Skip:", d, e)
+                  print("SKIP:", t, e)
           EOF
-
+          /opt/hostedtoolcache/Python/3.10.22/x64/bin/python -c "import cgi; print('cgi imported OK:', cgi.__file__)"
       - name: Build Android APK
         run: |
           set -o pipefail
