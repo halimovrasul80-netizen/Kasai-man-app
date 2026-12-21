@@ -101,36 +101,77 @@ jobs:
           /opt/hostedtoolcache/Python/3.10.22/x64/bin/python -c "import cgi; print('cgi imported OK:', cgi.__file__)"
       - name: Prepare cgi shim for p4a and buildozer
         run: |
-          mkdir -p /tmp/p4a_cgi_shim
-          cat <<'EOF' > /tmp/p4a_cgi_shim/cgi.py
-def parse_header(line):
-    parts = [x.strip() for x in str(line).split(";")]
-    key = parts[0].lower()
-    params = {}
-    for part in parts[1:]:
-        if "=" in part:
-            k, v = part.split("=", 1)
-            params[k.strip().lower()] = v.strip().strip('"')
-    return key, params
+          python3 - <<'EOF'
+          import os, pathlib, shutil
 
-def escape(s, quote=False):
-    s = str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-    if quote:
-        s = s.replace('"', "&quot;")
-    return s
-EOF
-          for py_root in /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10 /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages "$HOME/.local/lib/python3.10/site-packages"; do
-            if [ -d "$py_root" ]; then
-              cp -f /tmp/p4a_cgi_shim/cgi.py "$py_root/cgi.py" || true
-            fi
-          done
-          echo "PYTHONPATH=/tmp/p4a_cgi_shim:${PYTHONPATH:-}" >> "$GITHUB_ENV"
+          shim_dir = pathlib.Path("/tmp/p4a_cgi_shim")
+          shim_dir.mkdir(parents=True, exist_ok=True)
+          shim_file = shim_dir / "cgi.py"
+          shim_file.write_text(
+              "def parse_header(line):
+"
+              "    parts = [x.strip() for x in str(line).split(';')]
+"
+              "    key = parts[0].lower()
+"
+              "    params = {}
+"
+              "    for part in parts[1:]:
+"
+              "        if '=' in part:
+"
+              "            k, v = part.split('=', 1)
+"
+              "            params[k.strip().lower()] = v.strip().strip('"')
+"
+              "    return key, params
+"
+              "def escape(s, quote=False):
+"
+              "    s = str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+"
+              "    if quote:
+"
+              "        s = s.replace('"', '&quot;')
+"
+              "    return s
+",
+              encoding="utf-8",
+          )
+
+          roots = [
+              pathlib.Path("/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10"),
+              pathlib.Path("/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages"),
+              pathlib.Path.home() / ".local/lib/python3.10/site-packages",
+          ]
+          for r in roots:
+              if r.is_dir():
+                  try:
+                      shutil.copy2(shim_file, r / "cgi.py")
+                  except Exception:
+                      pass
+
+          bdir = pathlib.Path("/home/runner/.buildozer")
+          if bdir.is_dir():
+              for root, dirs, _ in os.walk(bdir):
+                  if "site-packages" in dirs:
+                      try:
+                          shutil.copy2(shim_file, pathlib.Path(root) / "site-packages" / "cgi.py")
+                      except Exception:
+                          pass
+
+          env_file = os.environ.get("GITHUB_ENV")
+          if env_file:
+              with open(env_file, "a", encoding="utf-8") as f:
+                  prev = os.environ.get("PYTHONPATH", "")
+                  f.write(f"PYTHONPATH=/tmp/p4a_cgi_shim:{prev}
+")
+          EOF
           /opt/hostedtoolcache/Python/3.10.22/x64/bin/python -c "import cgi; print('CGI_OK', cgi.__file__)"
-
       - name: Build Android APK
         run: |
           set -o pipefail
-          stdbuf -oL -eL env PYTHONPATH="$PWD:${PYTHONPATH:-}" export PYTHONPATH="/tmp/p4a_shim:${PYTHONPATH:-}" && mkdir -p /tmp/p4a_shim && python3 -c "import pathlib; pathlib.Path('/tmp/p4a_shim/cgi.py').write_text('def parse_header(line):\n parts=[x.strip() for x in str(line).split(\";\")]; return parts[0].lower(), {}\n')" && find /home/runner/.buildozer -maxdepth 5 -type d -name 'site-packages' -exec cp -f /tmp/p4a_cgi_shim/cgi.py {} \; 2>/dev/null || true; PYTHONPATH=/tmp/p4a_cgi_shim:${PYTHONPATH:-} buildozer android debug 2>&1 | tee /tmp/buildozer.log || {
+          stdbuf -oL -eL env PYTHONPATH="$PWD:${PYTHONPATH:-}" export PYTHONPATH="/tmp/p4a_shim:${PYTHONPATH:-}" && mkdir -p /tmp/p4a_shim && python3 -c "import pathlib; pathlib.Path('/tmp/p4a_shim/cgi.py').write_text('def parse_header(line):\n parts=[x.strip() for x in str(line).split(\";\")]; return parts[0].lower(), {}\n')" && PYTHONPATH=/tmp/p4a_cgi_shim:${PYTHONPATH:-} buildozer android debug 2>&1 | tee /tmp/buildozer.log || {
             echo "==============================="
             echo "ERROR SUMMARY FOR KASAI MAN"
             echo "==============================="
