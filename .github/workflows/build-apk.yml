@@ -71,6 +71,15 @@ jobs:
           yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" --licenses >/dev/null || true
           "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" "platform-tools" "platforms;android-33" "build-tools;33.0.2" "build-tools;34.0.0"
 
+      - name: Link sdkmanager for legacy buildozer check
+        run: |
+          SDK_ROOT="/home/runner/.buildozer/android/platform/android-sdk"
+          mkdir -p "$SDK_ROOT/tools/bin"
+          if [ -x "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" ]; then
+            ln -sf "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "$SDK_ROOT/tools/bin/sdkmanager"
+          fi
+          ls -la "$SDK_ROOT/tools/bin/sdkmanager" "$SDK_ROOT/platform-tools" "$SDK_ROOT/build-tools" || true
+
       - name: Build Android APK
         run: |
           set -o pipefail
