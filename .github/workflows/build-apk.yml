@@ -59,6 +59,18 @@ jobs:
           echo "PYTHONPATH=/tmp/p4a_cgi_shim:${PYTHONPATH:-}" >> "$GITHUB_ENV"
           python -c "import cgi; print('CGI_OK', cgi.__file__)"
 
+      - name: Install Android SDK build-tools and aidl
+        run: |
+          SDK_ROOT="/home/runner/.buildozer/android/platform/android-sdk"
+          mkdir -p "$SDK_ROOT/cmdline-tools"
+          if [ ! -d "$SDK_ROOT/cmdline-tools/latest" ]; then
+            curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdtools.zip
+            unzip -q /tmp/cmdtools.zip -d "$SDK_ROOT/cmdline-tools"
+            mv "$SDK_ROOT/cmdline-tools/cmdline-tools" "$SDK_ROOT/cmdline-tools/latest"
+          fi
+          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" --licenses >/dev/null || true
+          "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" "platform-tools" "platforms;android-33" "build-tools;33.0.2" "build-tools;34.0.0"
+
       - name: Build Android APK
         run: |
           set -o pipefail
