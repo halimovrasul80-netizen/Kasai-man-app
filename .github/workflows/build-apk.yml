@@ -52,37 +52,9 @@ jobs:
 
       - name: Fix autoreconf m4 macros
         run: |
-          python3 - <<'EOF'
-          import glob, os
-          macro = 'AC_DEFUN([LT_SYS_SYMBOL_USCORE], [m4_require([AC_CANONICAL_HOST]) AC_MSG_CHECKING([for _ prefix in compiled symbols]) sys_symbol_underscore=no AC_MSG_RESULT([no])]'
-          bases = ['/usr/share/aclocal', '/usr/local/share/aclocal']
-          found = False
-          for base in bases:
-              if not os.path.isdir(base):
-                  continue
-              for path in glob.glob(os.path.join(base, '*.m4')):
-                  try:
-                      if 'LT_SYS_SYMBOL_USCORE' in open(path, 'r', encoding='utf-8', errors='ignore').read():
-                          found = True
-                  except OSError:
-                      pass
-          if not found and os.path.isdir('/usr/share/aclocal'):
-              out_path = '/usr/share/aclocal/lt_sys_symbol_uscore_compat.m4'
-              with open('/tmp/compat.m4', 'w', encoding='utf-8') as f:
-                  f.write(macro + '\n')
-              os.system('sudo cp /tmp/compat.m4 ' + out_path)
-          EOF
       - name: Build Android APK
         run: |
           set -o pipefail
-          python3 - <<'EOF'
-          import pathlib, sys
-          paths = [
-              pathlib.Path.home() / '.local/lib/python3.10/site-packages',
-          for d in paths:
-              if d.exists():
-                  print('Patched:', d)
-          EOF
           stdbuf -oL -eL env PYTHONPATH="$PWD:${PYTHONPATH:-}" buildozer android debug 2>&1 | tee /tmp/buildozer.log || {
             echo "==============================="
             echo "ERROR SUMMARY FOR KASAI MAN"
