@@ -83,7 +83,11 @@ jobs:
       - name: Build Android APK
         run: |
           set -o pipefail
-          PYTHONPATH=/tmp/p4a_cgi_shim:${PYTHONPATH:-} buildozer android debug
+          PYTHONPATH=/tmp/p4a_cgi_shim buildozer android debug || {
+            echo "=== LAST REAL ERRORS ==="
+            find /home/runner/.buildozer -name "*.log" -type f -exec tail -n 40 {} + 2>/dev/null || true
+            exit 1
+          }
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
