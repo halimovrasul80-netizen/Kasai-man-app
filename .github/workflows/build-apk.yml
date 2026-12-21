@@ -99,6 +99,9 @@ jobs:
                   pass
           print('Wrote cgi.py to', written, 'dirs')
           EOF
+      - name: Check pythonforandroid cgi import
+        run: |
+          which python3; python3 -c "import sys; print(sys.executable); import cgi; print(cgi.__file__)" || true
       - name: Build Android APK
         run: |
           set -o pipefail
@@ -128,7 +131,6 @@ jobs:
                   print('Patched:', d)
           EOF
           export PYTHONPATH=/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages:$PYTHONPATH
-          python3 -c "import base64, pathlib; d=pathlib.Path('/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages'); (d/'cgi.py').write_text(base64.b64decode('aW1wb3J0IGh0bWwsIHN5cywgdHlwZXMKaWYgJ2NnaScgbm90IGluIHN5cy5tb2R1bGVzOgogICAgbSA9IHR5cGVzLk1vZHVsZVR5cGUoJ2NnaScpCiAgICBkZWYgZXNjYXBlKHMsIHF1b3RlPU5vbmUpOiByZXR1cm4gaHRtbC5lc2NhcGUocywgcXVvdGU9Ym9vbChxdW90ZSkpCiAgICBkZWYgcGFyc2VfaGVhZGVyKGxpbmUpOgogICAgICAgIHBhcnRzID0gW3guc3RyaXAoKSBmb3IgeCBpbiBzdHIobGluZSkuc3BsaXQoJzsnKV0KICAgICAgICBrZXkgPSBwYXJ0c1swXS5sb3dlcigpCiAgICAgICAgcGFyYW1zID0ge30KICAgICAgICBmb3IgcGFydCBpbiBwYXJ0c1sxOl06CiAgICAgICAgICAgIGlmICc9JyBpbiBwYXJ0OgogICAgICAgICAgICAgICAgaywgdiA9IHBhcnQuc3BsaXQoJz0nLCAxKQogICAgICAgICAgICAgICAgcGFyYW1zW2suc3RyaXAoKS5sb3dlcigpXSA9IHYuc3RyaXAoKS5zdHJpcCgnIicpCiAgICAgICAgcmV0dXJuIGtleSwgcGFyYW1zCiAgICBtLmVzY2FwZSA9IGVzY2FwZQogICAgbS5wYXJzZV9oZWFkZXIgPSBwYXJzZV9oZWFkZXIKICAgIHN5cy5tb2R1bGVzWydjZ2knXSA9IG0K').decode(), encoding='utf-8'); (d/'sitecustomize.py').write_text('import cgi\n', encoding='utf-8')"
           stdbuf -oL -eL buildozer android debug 2>&1 | tee /tmp/buildozer.log || {
             echo "==============================="
             echo "ERROR SUMMARY FOR KASAI MAN"
