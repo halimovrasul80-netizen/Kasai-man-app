@@ -52,6 +52,42 @@ jobs:
 
       - name: Fix autoreconf m4 macros
         run: |
+      - name: Ensure cgi module for p4a
+        run: |
+          python3 - <<'EOF'
+          import pathlib, sysconfig
+
+          stub = '''def parse_header(line):
+              parts = [x.strip() for x in str(line).split(";")]
+              key = parts[0].lower()
+              params = {}
+              for part in parts[1:]:
+                  if "=" in part:
+                      k, v = part.split("=", 1)
+                      params[k.strip().lower()] = v.strip().strip('"')
+              return key, params
+          '''
+
+          dirs = set()
+          for scheme in ("posix_prefix", "posix_user"):
+              try:
+                  d = sysconfig.get_path("purelib", scheme)
+                  if d:
+                      dirs.add(pathlib.Path(d))
+              except Exception:
+                  pass
+          dirs.add(pathlib.Path.home() / ".local/lib/python3.10/site-packages")
+
+          for d in dirs:
+              try:
+                  d.mkdir(parents=True, exist_ok=True)
+                  target = d / "cgi.py"
+                  target.write_text(stub, encoding="utf-8")
+                  print("Wrote cgi.py to:", target)
+              except Exception as e:
+                  print("Skip:", d, e)
+          EOF
+
       - name: Build Android APK
         run: |
           set -o pipefail
