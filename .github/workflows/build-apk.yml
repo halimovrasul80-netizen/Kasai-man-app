@@ -54,9 +54,7 @@ jobs:
         run: |
           python3 - <<'EOF'
           import glob, os
-
-          macro = 'AC_DEFUN([LT_SYS_SYMBOL_USCORE], [m4_require([AC_CANONICAL_HOST]) AC_MSG_CHECKING([for _ prefix in compiled symbols]) sys_symbol_underscore=no AC_MSG_RESULT([no])]
-'
+          macro = 'AC_DEFUN([LT_SYS_SYMBOL_USCORE], [m4_require([AC_CANONICAL_HOST]) AC_MSG_CHECKING([for _ prefix in compiled symbols]) sys_symbol_underscore=no AC_MSG_RESULT([no])]'
           bases = ['/usr/share/aclocal', '/usr/local/share/aclocal']
           found = False
           for base in bases:
@@ -64,15 +62,15 @@ jobs:
                   continue
               for path in glob.glob(os.path.join(base, '*.m4')):
                   try:
-                      data = open(path, 'r', encoding='utf-8', errors='ignore').read()
-                      if 'LT_SYS_SYMBOL_USCORE' in data:
+                      if 'LT_SYS_SYMBOL_USCORE' in open(path, 'r', encoding='utf-8', errors='ignore').read():
                           found = True
                   except OSError:
                       pass
           if not found and os.path.isdir('/usr/share/aclocal'):
               out_path = '/usr/share/aclocal/lt_sys_symbol_uscore_compat.m4'
               with open('/tmp/compat.m4', 'w', encoding='utf-8') as f:
-                  f.write(macro)
+                  f.write(macro + '
+')
               os.system('sudo cp /tmp/compat.m4 ' + out_path)
           EOF
       - name: Build Android APK
