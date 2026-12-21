@@ -77,10 +77,8 @@ jobs:
           set -o pipefail
           python3 - <<'EOF'
           import pathlib, sys
-          )
           paths = [
               pathlib.Path.home() / '.local/lib/python3.10/site-packages',
-          ]
           for d in paths:
               if d.exists():
                   print('Patched:', d)
