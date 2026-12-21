@@ -1,9 +1,9 @@
-name: build
+name: build-clean
 
 on:
+  workflow_dispatch:
   push:
     branches: [ main ]
-  workflow_dispatch:
 
 jobs:
   build:
@@ -17,77 +17,26 @@ jobs:
         with:
           python-version: "3.10"
 
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
       - name: Install system packages
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses-dev libncursesw5-dev cmake libffi-dev libssl-dev
-          sudo apt-get install -y libtinfo5 || sudo apt-get install -y libtinfo6 || true
+          sudo apt-get install -y git zip unzip autoconf libtool pkg-config zlib1g-dev libncurses-dev libncursesw5-dev cmake libffi-dev libssl-dev
 
-      - name: Install Python build tools
+      - name: Install buildozer and cython
         run: |
           python -m pip install --upgrade pip wheel setuptools cython==0.29.36 buildozer
 
-      - name: Fix autoreconf m4 macros
+      - name: Build APK (arm64-v8a)
         run: |
-          python - <<'PY'
-          import glob, os
-          macro = "AC_DEFUN([LT_SYS_SYMBOL_USCORE], [m4_require([AC_CANONICAL_HOST]) AC_MSG_CHECKING([for _ prefix in compiled symbols]) sys_symbol_underscore=no AC_MSG_RESULT([no])])\n"
-          found = False
-          for base in ("/usr/share/aclocal", "/usr/local/share/aclocal"):
-              if os.path.isdir(base):
-                  for path in glob.glob(os.path.join(base, "*.m4")):
-                      try:
-                          if "LT_SYS_SYMBOL_USCORE" in open(path, encoding="utf-8", errors="ignore").read():
-                              found = True
-                      except OSError:
-                          pass
-          if not found and os.path.isdir("/usr/share/aclocal"):
-              with open("/tmp/compat.m4", "w", encoding="utf-8") as f:
-                  f.write(macro)
-              os.system("sudo cp /tmp/compat.m4 /usr/share/aclocal/lt_sys_symbol_uscore_compat.m4")
-          PY
-
-      - name: Prepare cgi shim
-        run: |
-          mkdir -p /tmp/p4a_cgi_shim
-          cp scripts/cgi_shim.py /tmp/p4a_cgi_shim/cgi.py
-          for d in /opt/hostedtoolcache/Python/3.10.*/x64/lib/python3.10 /opt/hostedtoolcache/Python/3.10.*/x64/lib/python3.10/site-packages "$HOME/.local/lib/python3.10/site-packages"; do
-            if [ -d "$d" ]; then
-              cp -f scripts/cgi_shim.py "$d/cgi.py" || true
-            fi
-          done
-          echo "PYTHONPATH=/tmp/p4a_cgi_shim:${PYTHONPATH:-}" >> "$GITHUB_ENV"
-          python -c "import cgi; print('CGI_OK', cgi.__file__)"
-
-      - name: Install Android SDK build-tools and aidl
-        run: |
-          SDK_ROOT="/home/runner/.buildozer/android/platform/android-sdk"
-          mkdir -p "$SDK_ROOT/cmdline-tools"
-          if [ ! -d "$SDK_ROOT/cmdline-tools/latest" ]; then
-            curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdtools.zip
-            unzip -q /tmp/cmdtools.zip -d "$SDK_ROOT/cmdline-tools"
-            mv "$SDK_ROOT/cmdline-tools/cmdline-tools" "$SDK_ROOT/cmdline-tools/latest"
-          fi
-          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" --licenses >/dev/null || true
-          "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" "platform-tools" "platforms;android-33" "build-tools;33.0.2" "build-tools;34.0.0"
-
-      - name: Link sdkmanager for legacy buildozer check
-        run: |
-          SDK_ROOT="/home/runner/.buildozer/android/platform/android-sdk"
-          mkdir -p "$SDK_ROOT/tools/bin"
-          if [ -x "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" ]; then
-            ln -sf "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "$SDK_ROOT/tools/bin/sdkmanager"
-          fi
-          ls -la "$SDK_ROOT/tools/bin/sdkmanager" "$SDK_ROOT/platform-tools" "$SDK_ROOT/build-tools" || true
-
-      - name: Build Android APK
-        run: |
-          set -o pipefail
-          PYTHONPATH=/tmp/p4a_cgi_shim buildozer android debug || {
-            echo "=== LAST REAL ERRORS ==="
-            find /home/runner/.buildozer -name "*.log" -type f -exec tail -n 40 {} + 2>/dev/null || true
-            exit 1
-          }
+          rm -rf /home/runner/.buildozer/android/platform/build-armeabi-v7a
+          buildozer -v android debug
+          ls -lh bin/*.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
