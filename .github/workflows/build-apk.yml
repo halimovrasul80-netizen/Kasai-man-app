@@ -84,6 +84,8 @@ jobs:
             echo "==============================="
             grep -vE "^(#|Warning:|\[|=|  *[0-9]+%)" /tmp/buildozer.log | tail -n 25
             grep -niE "no module named|config\.pxi|modulenotfounderror|fatal error:|undefined reference" /tmp/buildozer.log | tail -n 10 || true
+            echo "--- LAST 40 LINES ---"
+            tail -n 40 /tmp/buildozer.log || true
             exit 1
           }
 
