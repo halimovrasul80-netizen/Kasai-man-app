@@ -86,6 +86,8 @@ jobs:
             grep -niE "no module named|config\.pxi|modulenotfounderror|fatal error:|undefined reference" /tmp/buildozer.log | tail -n 10 || true
             echo "--- LAST 40 LINES ---"
             tail -n 40 /tmp/buildozer.log || true
+            echo "--- REAL ERRORS ---"
+            grep -v "^#" /tmp/buildozer.log | grep -iE "traceback|modulenotfounderror|no module named|fatal error|clang:|ld:|undefined reference|command failed|error:" | tail -n 30 || true
             exit 1
           }
 
