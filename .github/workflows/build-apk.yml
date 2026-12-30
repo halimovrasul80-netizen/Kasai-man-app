@@ -49,7 +49,7 @@ jobs:
         run: |
           rm -rf /home/runner/.buildozer/android/platform/build-armeabi-v7a
           set -o pipefail
-          buildozer -v android debug 2>&1 | tee /tmp/buildozer.log || {
+          autoconf --version; automake --version; libtoolize --version; find /home/runner/.buildozer -name "config.log" -path "*libffi*" -exec tail -n 30 {} + 2>/dev/null || true; buildozer -v android debug 2>&1 | tee /tmp/buildozer.log || {
             echo "=== REAL ERRORS ==="
             grep -n -A 15 "Traceback (most recent call last):" /tmp/buildozer.log | grep -n -A 25 "in build_recipes" /tmp/buildozer.log | grep -v "checking for " | tail -n 35 || true
             exit 1
