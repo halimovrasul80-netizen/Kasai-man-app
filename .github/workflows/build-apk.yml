@@ -51,7 +51,7 @@ jobs:
           set -o pipefail
           buildozer -v android debug 2>&1 | tee /tmp/buildozer.log || {
             echo "=== REAL ERRORS ==="
-            grep -v "checking for " /tmp/buildozer.log | grep -n -E "ERROR:|Exception:|Traceback|Command failed:|Error code:|fatal error:|undefined reference|No such file|configure: error" | tail -n 35 || true
+            grep -n -A 15 "Traceback (most recent call last):" /tmp/buildozer.log | grep -v "checking for " | tail -n 35 || true
             exit 1
           }
           ls -lh bin/*.apk
